@@ -1,0 +1,46 @@
+# Python / uv
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+htmlcov/
+.coverage
+
+# Django
+/staticfiles/
+/media/
+/privati/
+*.log
+
+# Variabili e segreti: mai nel repo (restano solo .env.template / .env.dev.example)
+.env
+.env.dev
+.env.prod
+/secrets/
+
+# Server: backup, log, aggiornamenti dal web
+/backups/
+/logs/
+/aggiornamenti/
+
+# Dati reali (export Buona Caccia/BuonaStrada, file di import): contengono dati personali
+/dati/
+*.csv
+*.xlsx
+!fixtures/*.csv
+
+# Appunti privati
+/note/
+tmp/
+
+# IDE / sistema
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Claude Code
+.claude/worktrees/
+.claude/settings.local.json

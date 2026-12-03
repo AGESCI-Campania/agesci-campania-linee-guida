@@ -1,0 +1,108 @@
+# CLAUDE.md
+
+Guida per Claude Code nello sviluppo di **<Nome>** (repo `AGESCI-Campania/<nome-repo>`,
+pacchetto `<pacchetto>`). Leggila per intero prima di scrivere codice.
+
+## Linee guida comuni
+
+Questo progetto segue le linee guida delle piattaforme AGESCI Campania. Leggerle **per intero**
+prima di avviare il lavoro e ogni volta che si toccano struttura, stack, autenticazione, deploy o
+rilascio (versione sempre aggiornata):
+<https://raw.githubusercontent.com/AGESCI-Campania/agesci-campania-linee-guida/main/docs/LINEE-GUIDA.md>
+
+- **Linee guida: v1.0** — se la versione pubblicata è più recente, leggere le «Azioni per i
+  progetti» nel suo `CHANGELOG.md` e segnalarle all'utente; non applicarle senza conferma.
+- **Archetipo**: <A | B | C | D | E> (§ 5.3).
+- Contratti vincolanti (leggerli prima di toccare compose, nginx, impostazioni HTTP, script, login):
+  - frontend: <https://raw.githubusercontent.com/AGESCI-Campania/agesci-campania-web-frontend/main/docs/INTEGRAZIONE.md>
+  - SSO: <https://raw.githubusercontent.com/AGESCI-Campania/sestante/main/docs/INTEGRAZIONE-SSO.md>
+  - interfaccia: <https://django-agesci-campania-theme.readthedocs.io/it/latest/llms.txt>
+
+### Deroghe alle linee guida
+
+| § | Cosa si fa invece | Perché | Decisione | Approvata da |
+|---|---|---|---|---|
+| — | nessuna | | | |
+
+## Cos'è <Nome>
+
+<Due o tre righe: scopo, utenti, livello associativo (gruppo, zona, regione).>
+
+## Fonte di verità
+
+**`docs/<Nome>_Progettazione.md`** è la specifica completa e autorevole (decisioni D-xx/A-xx,
+proposte P-xx, verifiche aperte V-xx). In caso di dubbio prevale quella. Se è incompleta o
+contraddittoria **fermati e chiedi**: non decidere da solo e non inventare regole, importi o
+versioni. Le modifiche alla specifica le approva l'utente.
+
+## Regole di lavoro (anti-confabulazione)
+
+- Verifica su codice, dati o documentazione prima di affermare; dichiara le inferenze come tali.
+- Versioni di librerie e immagini: solo quelle verificate (`uv.lock`, registry), mai a memoria.
+- Davanti a un ostacolo (permessi, strumenti che falliscono, informazioni mancanti) fermati e
+  riferisci: niente scorciatoie autonome, niente dati finti o risultati scritti a mano.
+- Non modificare altri repo dell'organizzazione (frontend, Sestante, tema, linee guida): prepara
+  i contenuti e consegnali all'utente.
+- Testi per l'utente in italiano; nomi di dominio in italiano; identificatori generici e commenti
+  tecnici in inglese; nell'interfaccia niente sigle interne né codici di decisione.
+
+## Stato e fasi
+
+| Fase | Contenuto | Stato |
+| --- | --- | --- |
+| F0 | Impianto: progetto, tema, compose, script, unit systemd, guida di installazione, CI | da fare |
+| F1 | <…> | da fare |
+| Fn | Prova completa di installazione, aggiornamento, backup; messa in produzione | da fare |
+
+Aggiorna questa tabella e `CHANGELOG.md` alla fine di ogni fase.
+
+## Stack
+
+<Versioni verificate al momento dell'impianto; componenti facoltativi con motivazione.>
+
+## Layout
+
+```
+config/        settings/{base,dev,test,prod}.py, urls.py
+<pacchetto>/   app di dominio, ognuna con services.py
+templates/     base.html (estende agesci_theme/base.html)
+deploy/        entrypoint.sh, nginx/ (nginx interno, solo HTTP)
+scripts/       installa.sh, aggiorna.sh, backup.sh, _comune.sh (copia identica dal frontend), _<progetto>.sh
+docs/          <Nome>_Progettazione.md, installazione.md
+manuale/       manuale d'uso per ruolo
+note/          appunti privati, esclusi da git
+```
+
+## Comandi
+
+```bash
+mise run install && mise run up && mise run migrate
+mise run dev
+uv run pytest
+uv run ruff check . && uv run ruff format . && uv run mypy .
+shellcheck -x scripts/*.sh
+```
+
+## Vincoli di dominio
+
+<Le regole che non si violano: dove sta la logica (servizi), permessi, stati, importi, dati minimi.>
+
+## Server e deploy
+
+- Repo in `/opt/<nome-repo>`, utente `agesci`, sottodominio `<sottodominio>.agescicampania.net`,
+  alias su `agesci-proxy`: `<progetto>-nginx`.
+- Vedi contratto del frontend; `docs/installazione.md` si aggiorna nello stesso commit di ogni
+  modifica a script, variabili, servizi o passi manuali.
+
+## Release
+
+Versione in `pyproject.toml`, sezione in `CHANGELOG.md`, commit su `main`, CI verde, poi tag e
+GitHub Release insieme (`gh release create vX.Y.Z`, mai `--prerelease`). Sul server solo
+`scripts/aggiorna.sh`.
+
+## Cosa NON fare
+
+- Non cambiare `AUTH_USER_MODEL` né le `label` delle app dopo le prime migrazioni.
+- Non committare `.env`, segreti o dati reali.
+- Non pubblicare porte, non configurare TLS, non usare `$scheme` nell'nginx interno.
+- Non modificare `scripts/_comune.sh`: si riallinea copiandolo dal frontend.

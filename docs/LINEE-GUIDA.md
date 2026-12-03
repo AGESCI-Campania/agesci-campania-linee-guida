@@ -1,0 +1,383 @@
+# Linee guida comuni delle piattaforme AGESCI Campania
+
+**Versione 1.0** — vedi [`CHANGELOG.md`](../CHANGELOG.md) per la storia e le azioni richieste ai progetti.
+
+Regole comuni a tutti i progetti software dell'organizzazione
+[`AGESCI-Campania`](https://github.com/AGESCI-Campania): piattaforme web, servizi, app, librerie.
+Valgono per chi sviluppa e **in particolare per gli agenti Claude Code** che lavorano nei repo dei
+singoli progetti. Leggere per intero prima di avviare un progetto o di toccarne struttura, stack,
+autenticazione, deploy o rilascio.
+
+Versione sempre aggiornata, leggibile senza autenticazione:
+<https://raw.githubusercontent.com/AGESCI-Campania/agesci-campania-linee-guida/main/docs/LINEE-GUIDA.md>
+
+---
+
+## 0. Come si leggono
+
+### 0.1 Livelli
+
+- **DEVE** / **NON DEVE**: obbligatorio. Si deroga solo con una decisione scritta (§ 0.3).
+- **DOVREBBE**: è la scelta di default; se il progetto fa diversamente lo motiva nel proprio `CLAUDE.md`.
+- **PUÒ**: facoltativo.
+
+### 0.2 Gerarchia dei documenti
+
+Dal più vincolante al meno vincolante:
+
+1. **Contratti di servizio**, mantenuti dal repo che offre il servizio. Non si derogano: se non vanno
+   bene, si cambia il contratto nel suo repo.
+   | Contratto | Repo | URL pubblico (raw) |
+   |---|---|---|
+   | Reverse proxy, rete Docker, header, script di installazione e aggiornamento, systemd | `agesci-campania-web-frontend` | <https://raw.githubusercontent.com/AGESCI-Campania/agesci-campania-web-frontend/main/docs/INTEGRAZIONE.md> |
+   | Login SSO, ruoli globali, MFA, foto profilo, inviti | `sestante` | <https://raw.githubusercontent.com/AGESCI-Campania/sestante/main/docs/INTEGRAZIONE-SSO.md> |
+   | Interfaccia Django (Bootstrap 6, blocchi, form, allauth) | `django-agesci-campania-theme` | <https://django-agesci-campania-theme.readthedocs.io/it/latest/llms.txt> |
+2. **Queste linee guida** (default comuni).
+3. **Specifica del progetto** (`docs/<Nome>_Progettazione.md`): prevale su queste linee guida solo
+   dove registra una deroga esplicita (§ 0.3).
+4. **`CLAUDE.md` del progetto**: riassunto operativo; non introduce regole che non stiano in 1–3.
+
+Queste linee guida **non copiano** i contratti: li riassumono in una riga e rimandano. Se una
+riga qui contraddice un contratto, vale il contratto e questa riga va corretta.
+
+### 0.3 Deroghe
+
+Un progetto che non segue una regola **DEVE**/**DOVREBBE** la registra nella sezione «Deroghe
+alle linee guida» del proprio `CLAUDE.md`: numero di paragrafo, cosa fa invece, perché, decisione
+di riferimento (D-xx) e chi l'ha approvata. Un agente **NON DEVE** introdurre una deroga da solo:
+la propone e chiede.
+
+### 0.4 Versioni e conformità
+
+- Le linee guida hanno una versione `MAJOR.MINOR`. MINOR: chiarimenti o regole nuove che i progetti
+  esistenti rispettano già o possono adottare con calma. MAJOR: regole che richiedono modifiche ai
+  progetti esistenti.
+- Ogni versione ha in `CHANGELOG.md` la sezione «Azioni per i progetti».
+- Ogni progetto **DEVE** dichiarare nel `CLAUDE.md` la versione a cui è conforme
+  (`Linee guida: vX.Y`). Il maintainer del progetto la aggiorna dopo aver applicato le azioni.
+- Il registro dei progetti e della loro conformità è in [`REGISTRO.md`](REGISTRO.md).
+
+---
+
+## 1. Principi
+
+1. **Open source**: codice pubblico su GitHub, licenza MIT (§ 3.2). Nessun segreto e nessun dato
+   reale nel repo, mai, nemmeno nella storia di git.
+2. **Dati minimi e minorenni**: si raccoglie solo ciò che serve; i dati dei ragazzi sono il caso
+   più delicato (§ 8).
+3. **Prima si progetta, poi si scrive codice**: specifica con decisioni numerate, approvata da chi
+   ha in carico il progetto, poi implementazione (§ 2).
+4. **Verificare, non ricordare** (anti-confabulazione): versioni, API, schemi, endpoint si
+   verificano sulla fonte (lockfile, registry, documentazione ufficiale, istanza reale) prima di
+   usarli. Le inferenze si dichiarano come tali (§ 13).
+5. **Una sola fonte di verità**: permessi, visibilità, importi, transizioni di stato vivono in un
+   solo modulo di servizio, usato da viste, API, comandi, export (§ 6.3).
+6. **Ogni piattaforma possiede i propri dati**: niente database condivisi tra piattaforme; si
+   comunica solo attraverso contratti documentati (§ 14).
+7. **Tutto riproducibile da git**: configurazione come codice (compose, blueprint, script
+   idempotenti), niente passi manuali non documentati.
+
+## 2. Processo di sviluppo
+
+1. **Analisi** in dialogo con chi ha in carico il progetto; domande raccolte e poste insieme.
+   Se il progetto sostituisce qualcosa di esistente, **audit** del codice e dei dati reali prima
+   di progettare.
+2. **Specifica** in `docs/<Nome>_Progettazione.md`. Identificatori stabili:
+   `D-xx` decisioni architetturali, `A-xx` operative, `P-xx` proposte, `V-xx` verifiche aperte.
+   I codici restano nel codice e nella documentazione, **mai nell'interfaccia**.
+3. **`CLAUDE.md`** dal modello [`modelli/CLAUDE.md`](../modelli/CLAUDE.md), con la tabella delle fasi.
+4. **Fasi** `F0…Fn`. `F0` = impianto (repo, stack, compose, script, CI, guida di installazione);
+   l'ultima = prova completa di installazione, aggiornamento e backup, poi produzione.
+5. Se la specifica risulta incompleta o contraddittoria, l'agente **si ferma e chiede**; le
+   modifiche alla specifica le approva chi ha in carico il progetto.
+
+Procedura passo passo: [`NUOVO-PROGETTO.md`](NUOVO-PROGETTO.md).
+
+## 3. Repository
+
+### 3.1 Dove e come si chiama
+
+- Organizzazione GitHub `AGESCI-Campania`. Nome del repo in minuscolo con trattini.
+- Il nome della piattaforma (Plancia, Tana, Sestante…) **PUÒ** differire dal nome del repo
+  (es. Tana → `prenotazionebase`); in tal caso il `CLAUDE.md` li indica entrambi.
+- Sul server il repo vive in `/opt/<nome-repo>` (contratto del frontend).
+
+### 3.2 File obbligatori nella root
+
+| File | Contenuto |
+|---|---|
+| `LICENSE` | MIT, `Copyright (c) <anno> Andrea Bruno`, salvo librerie che impongano altra licenza open source (da motivare nella specifica) |
+| `README.md` | badge shields.io (§ 3.3), cosa fa, per chi, stack, avvio in sviluppo, link a specifica, installazione e manuale |
+| `CLAUDE.md` | dal modello; versione delle linee guida; deroghe |
+| `CHANGELOG.md` | `## vX.Y.Z — AAAA-MM-GG`, sezione `## Non rilasciato` in testa, variabili nuove di `.env.template` indicate esplicitamente |
+| `.gitignore` | dal modello [`modelli/gitignore`](../modelli/gitignore) |
+| `.env.template` | tutte le variabili, vuote o con default sicuro, ciascuna con un commento |
+| `docs/<Nome>_Progettazione.md` | la specifica |
+
+### 3.3 Badge del README
+
+Nell'ordine: CI, licenza, Python, framework principali con versione, PostgreSQL, uv, Ruff, e
+facoltativo lo stato del progetto. Esempi in [`modelli/README.md`](../modelli/README.md).
+
+### 3.4 Cosa non entra mai nel repo
+
+- `.env` e qualunque segreto (chiavi, client secret, token, password, chiavi private).
+- Dati reali: export di Buona Caccia/BuonaStrada, CSV/Excel con persone, backup, media caricati.
+  Per i test solo dati sintetici in `fixtures/`.
+- Note private (`note/` esclusa con `.git/info/exclude` o `.gitignore`), cartelle di lavoro `tmp/`.
+
+## 4. Lingua
+
+- **Interfaccia, email, manuale, messaggi degli script, documentazione**: italiano.
+- **Nomi di dominio** (modelli, campi, servizi): italiano (`Prenotazione`, `Diario`, `Nomina`).
+- **Identificatori generici e commenti tecnici**: inglese. Docstring brevi in italiano per le parti di dominio.
+- Nell'interfaccia **niente sigle interne** (CSQ, CRP, PGV, D-xx): si scrive per esteso
+  («Capo Squadriglia», «Capo Reparto», «Pattuglia GV»). Le sigle restano nel codice.
+- Commit in italiano, prefisso convenzionale (`feat:`, `fix:`, `docs:`, `chore:`, `perf:`, `style:`).
+
+## 5. Stack
+
+### 5.1 Regole generali
+
+- **NON DEVE** fissare versioni a memoria: si verificano su lockfile, registry o release ufficiali
+  al momento della scrittura.
+- Si usa l'ultima versione stabile delle dipendenze principali al momento dell'avvio; le
+  pre-release solo se motivate (es. il tema 3.x, unica pre-release ammessa con
+  `prerelease = "explicit"` di uv).
+- Immagini Docker sempre con tag fissato (mai `:latest`).
+
+### 5.2 Base comune (progetti Python)
+
+| Cosa | Scelta | Stato attuale (da riverificare) |
+|---|---|---|
+| Linguaggio | Python | ≥ 3.14 |
+| Pacchetti e venv | **uv** (mai pip); `uv.lock` committato | |
+| Task locali | **mise** (facoltativo); `$COMPOSE` rilevato a runtime, mai `docker compose` fisso (§ 5.5) | |
+| Database | PostgreSQL | 18 |
+| Framework web | Django | 6.1 (minimo 6.0) |
+| Configurazione | django-environ, settings `base/dev/test/prod` | |
+| Auth | django-allauth `[mfa,socialaccount]` + django-axes | |
+| Statici | WhiteNoise, `collectstatic` nel `Dockerfile` | |
+| App server | gunicorn (uvicorn se serve ASGI) | |
+| PDF / Excel | WeasyPrint / openpyxl | |
+| Qualità | ruff, mypy + django-stubs, pytest + pytest-django, factory-boy, pre-commit | |
+
+### 5.3 Archetipi
+
+Ogni progetto dichiara il proprio archetipo nel `CLAUDE.md`; la scelta si fa in analisi.
+
+| Archetipo | Quando | Riferimento |
+|---|---|---|
+| **A. Django con interfaccia server-rendered** + tema AGESCI | caso normale: gestionali, prenotazioni, siti | Tana (`prenotazionebase`) |
+| **B. Django solo API** (django-ninja + allauth headless) + **SPA Vue** | serve offline/PWA avanzata, o la stessa API serve anche un'app mobile | Plancia 3 |
+| **C. Servizio configurato** (software esistente + configurazione come codice) | esiste un prodotto maturo che fa il lavoro | Sestante (Authentik), frontend (Caddy) |
+| **D. App mobile** | uso prevalente dei ragazzi su telefono | da definire: le regole arriveranno con una versione successiva delle linee guida |
+| **E. Libreria / strumento** | codice riusato da più progetti, script di analisi | tema Django, `agesci-coca-stats` |
+
+Il deploy degli archetipi A, B, C segue comunque il contratto del frontend.
+
+### 5.4 Componenti da aggiungere solo se servono
+
+- **Celery + Redis**: solo con lavori asincroni pesanti o code (PDF massivi, chiamate a API esterne).
+  Per sole scadenze periodiche **DOVREBBE** bastare un comando `manage.py scheduler` in un servizio
+  del compose (modello Tana).
+- **Wagtail**: solo se c'è un sito con contenuti redazionali.
+- **Firebase** (Google Workspace for Non Profit): valutabile per app mobili; da decidere in analisi.
+
+### 5.5 Docker o Podman
+
+Sulle macchine di sviluppo `docker` può essere solo un alias interattivo. Nei task di mise, negli
+script locali e nei Makefile:
+
+```toml
+[env]
+COMPOSE = "{{ exec(command='command -v docker >/dev/null 2>&1 && echo docker compose || echo podman compose') }}"
+```
+
+e nei task `$COMPOSE` senza virgolette. Gli script del server seguono invece il contratto del
+frontend (Docker sul server).
+
+## 6. Convenzioni Django (archetipi A e B)
+
+### 6.1 Impianto
+
+- `config/settings/{base,dev,test,prod}.py`, `config/urls.py`.
+- **Utente personalizzato dal primo giorno**: `AUTH_USER_MODEL = "accounts.User"`, login via email.
+  Non si cambia dopo la prima migrazione; nemmeno le `label` delle app.
+- App in `<pacchetto>/<app>/` (o `apps/<app>/`) con `label` esplicita.
+- `LANGUAGE_CODE = "it"`, `TIME_ZONE = "Europe/Rome"`, `DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"`.
+- Endpoint `/healthz/` senza autenticazione per i `healthcheck`.
+- Comando `manage.py manutenzione attiva|disattiva|stato` e pagina di manutenzione statica.
+- Pagine d'errore (403, 404, 500, CSRF, manutenzione) **statiche e autonome**: niente
+  `{% extends %}`, niente database, CSS inline.
+- CSP con `SECURE_CSP` di Django, uguale in sviluppo, test e produzione; niente `eval` né `blob:`.
+- `manage.py check --deploy --fail-level WARNING` pulito con le settings di produzione.
+
+### 6.2 Email
+
+Con Django ≥ 6.1 si usano i **`MAILERS`** (alias `default` e, se servono, altri come `massivo`).
+Mai le impostazioni `EMAIL_*` nel codice, `get_connection()`, `connection=` o `fail_silently=`.
+Nei test `RemovedInDjango2028Warning` è un errore (`filterwarnings` in `pyproject.toml`). Le email
+partono in `transaction.on_commit`.
+
+### 6.3 Dove sta la logica
+
+- Logica di dominio nei **servizi** (`<app>/services.py`), usati da viste, router API, comandi,
+  task, PDF, export, import. Una funzione nuova va nel servizio, non nella vista o nel router.
+- Un solo modulo per i **permessi** (`accounts/permessi.py` o equivalente) e una sola funzione per
+  la **visibilità** di ogni oggetto sensibile (modello `diari_visibili(user)` di Plancia).
+- **Transizioni di stato** solo da un modulo dedicato (macchina a stati), con storico; mai
+  `oggetto.stato = …` altrove.
+- **Decisioni discrezionali** (sconti, deroghe, approvazioni) con «deciso da» e motivazione, nello storico.
+- **Denaro in centesimi interi**, mai `float`.
+- Vincoli che il database può garantire (unicità, non sovrapposizione, coerenza) si mettono nel
+  **database**, non solo nei form.
+
+### 6.4 Migrazioni
+
+Una migrazione per ogni cambio di modello; mai modificare migrazioni già applicate in produzione;
+in CI `makemigrations --check --dry-run`. Le migrazioni le applica solo il container `web` all'avvio.
+
+## 7. Interfaccia
+
+- Archetipo A: **`django-agesci-campania-theme`** installato con uv, regole nel suo `llms.txt`
+  (contratto, § 0.2). Il tema 3.x è su Bootstrap 6 alpha: niente classi o JavaScript di
+  Bootstrap 5.
+- Archetipo B: la SPA copia i partial SCSS del tema (non li modifica: li ricopia) e usa la stessa
+  versione di Bootstrap del tema.
+- Colori solo dalla palette ufficiale (Manuale Immagine Coordinata AGESCI 2011, già nel tema);
+  rosso Pantone 032C = `#EF3340`. Colore primario per **branca** (`generico, capi, lc, eg, rs, …`).
+- Loghi: AGESCI nazionale, Regione Campania, Zone, Gruppi — dai materiali ufficiali, non ridisegnati.
+- Icone PWA e favicon servite tramite `{% static %}` con nomi con hash (cache di iOS); l'icona per
+  il dashboard di Sestante invece **senza hash** (contratto SSO § 4).
+- Browser minimi: quelli del tema; ai browser più vecchi si mostra l'avviso del tema.
+
+## 8. Dati personali e sicurezza
+
+- **Titolare del trattamento** dei dati dei soci è AGESCI APS nazionale; capigruppo e livelli
+  associativi trattano i dati su delega. Una piattaforma tratta solo i dati necessari al suo scopo.
+- **Minorenni**: dati e foto dei ragazzi solo se indispensabili; permessi a livello di oggetto;
+  MFA obbligatoria per i ruoli che li vedono; file mai serviti da `/media/` pubblico.
+- File privati (ricevute, allegati, foto) in uno storage separato, serviti dopo il controllo dei
+  permessi (`X-Accel-Redirect` dell'nginx interno o vista dedicata).
+- Audit trail su transizioni di stato, valutazioni, decisioni e modifiche a dati sensibili.
+- Conservazione: tempi definiti nella specifica; anonimizzazione automatica alla scadenza.
+- django-axes contro il brute force; in produzione l'IP del client si legge da `X-Forwarded-For`
+  come indicato nel contratto del frontend (mai `REMOTE_ADDR`, che è l'nginx interno).
+- Import da file reali: nessuna scrittura senza un flag esplicito (`--apply`), nessuna riga
+  scartata in silenzio, file mai nel repo.
+- Trappole note degli export di Buona Caccia / BuonaStrada: [`DOMINIO.md`](DOMINIO.md) § 5.
+
+## 9. Autenticazione e ruoli
+
+- Il login delle piattaforme è **SSO con Sestante**: contratto
+  [`INTEGRAZIONE-SSO.md`](https://raw.githubusercontent.com/AGESCI-Campania/sestante/main/docs/INTEGRAZIONE-SSO.md).
+  In breve: provider id `sestante`, issuer sempre l'URL pubblico, ruoli **globali**
+  (`admin-multipiattaforma`, `segreteria`) dal claim `groups`, ruoli **locali** solo nella
+  piattaforma, MFA saltata solo se la *sessione* viene da Sestante, app avviabile anche senza
+  client id.
+- Login locale (email + MFA) **PUÒ** restare per utenti esterni all'associazione (es. enti che
+  prenotano). Il login locale di utenti che hanno l'SSO si disattiva solo su decisione esplicita.
+- Ruoli locali come **nomine** con validità (attiva, scadenza), più ruoli per utente; tabella dei
+  ranghi se c'è impersonazione (si impersona solo chi ha rango uguale o inferiore).
+- I ruoli associativi degli adulti sono in **diarchia** (due persone, possibilmente uomo e donna,
+  un posto può essere vacante): il modello dati **DEVE** permettere due titolari e un posto vacante.
+- Permessi nuovi senza indicazione diversa: al ruolo amministrativo locale più alto (es.
+  Amministratore e Responsabile in Tana), mai a tutti.
+- Struttura associativa e ruoli: [`DOMINIO.md`](DOMINIO.md).
+
+## 10. Deploy e server
+
+Contratto vincolante:
+[`INTEGRAZIONE.md`](https://raw.githubusercontent.com/AGESCI-Campania/agesci-campania-web-frontend/main/docs/INTEGRAZIONE.md)
+del frontend. In una riga ciascuno:
+
+- Server dedicato, dominio **`*.agescicampania.net`** (mai `.org`, né host né email).
+- Caddy è l'unico ingresso; il progetto mette solo il container d'ingresso sulla rete esterna
+  `agesci-proxy` con alias `<progetto>-<servizio>`; nessuna porta pubblicata; niente TLS nel progetto.
+- nginx interno: `X-Forwarded-Proto $http_x_forwarded_proto`, mai `$scheme`.
+- `restart: unless-stopped` e `healthcheck` su tutti i servizi; unit systemd generate dagli script.
+- `scripts/installa.sh`, `scripts/aggiorna.sh` (più `backup.sh` con timer), eseguiti come utente
+  `agesci` senza sudo; `scripts/_comune.sh` **copia identica** di quello del frontend, le funzioni
+  del progetto in `scripts/_<progetto>.sh`.
+- Il blocco Caddy e il blueprint Sestante si **preparano** e si consegnano: i repo del frontend e
+  di Sestante si modificano solo su richiesta esplicita.
+
+Inoltre, per uniformità tra i progetti:
+
+- **DOVREBBE**: un'unica immagine dell'app costruita localmente (`pull_policy: never`) e riusata
+  da web, worker e scheduler; utente non root nel container con uid/gid dell'utente `agesci`.
+- **PUÒ**: aggiornamento avviato dal web (Django scrive una richiesta, una unit `.path`
+  sull'host esegue `aggiorna.sh`), sul modello di Plancia e Tana.
+- Guida di installazione in `docs/installazione.md`, aggiornata nello stesso commit di ogni
+  modifica a script, variabili, servizi o passi manuali.
+
+## 11. Qualità e CI
+
+GitHub Actions su push a `main` e sulle pull request. Modello: [`modelli/ci.yml`](../modelli/ci.yml).
+
+| Controllo | Archetipi |
+|---|---|
+| `ruff check`, `ruff format --check`, `mypy` | A, B, E |
+| `pytest` (con PostgreSQL di servizio) | A, B, E |
+| `makemigrations --check --dry-run` | A, B |
+| `check --deploy --fail-level WARNING` con settings di produzione | A, B |
+| `shellcheck -x scripts/*.sh`, bit eseguibile degli script | A, B, C |
+| `docker compose config` e build delle immagini | A, B, C |
+| `_comune.sh` identico a quello del frontend | A, B, C |
+| build del manuale con avvisi = errori | se c'è un manuale |
+
+I test **DEVONO** coprire permessi, visibilità, transizioni di stato e calcoli (importi, contributi).
+
+## 12. Release
+
+1. Versione in `pyproject.toml` (SemVer), sezione in `CHANGELOG.md`, manuale aggiornato, commit su `main`.
+2. Attendere la **CI verde** su quel commit.
+3. Tag e GitHub Release **insieme**: `git tag vX.Y.Z && git push origin vX.Y.Z`,
+   `gh release create vX.Y.Z --notes "<sezione del CHANGELOG>"`. Mai `--prerelease` per ciò che
+   va in produzione (la pagina Aggiornamenti legge `releases/latest`). Le librerie in pre-release
+   (tema 3.x) sono l'eccezione.
+4. Sul server solo `scripts/aggiorna.sh`.
+
+## 13. Lavorare con Claude Code (e altri agenti)
+
+Regole che ogni `CLAUDE.md` riprende (il modello le contiene già):
+
+- Leggere `CLAUDE.md`, la specifica e i contratti pertinenti **per intero** prima di scrivere codice;
+  i contratti si leggono dall'URL raw, che è sempre aggiornato.
+- Verificare su codice, dati, lockfile o documentazione prima di affermare; dichiarare le inferenze.
+- Davanti a un ostacolo (permessi, strumenti che falliscono, informazioni mancanti) fermarsi e
+  riferire: niente scorciatoie autonome, niente dati finti né risultati scritti a mano.
+- Non modificare altri repo dell'organizzazione: preparare il contenuto e consegnarlo all'utente.
+- Una modifica visibile agli utenti aggiorna nello stesso commit manuale e `CHANGELOG.md`;
+  una modifica a script/variabili/servizi aggiorna `docs/installazione.md` e `.env.template`.
+- Fine di ogni fase: aggiornare la tabella delle fasi nel `CLAUDE.md`.
+
+Per gli agenti c'è anche la skill [`skills/agesci-campania-piattaforme`](../skills/agesci-campania-piattaforme/SKILL.md).
+
+## 14. Integrazione tra piattaforme
+
+Oggi le piattaforme si integrano solo tramite il frontend (proxy) e Sestante (identità). Per
+integrazioni nuove tra piattaforme:
+
+- La piattaforma che **offre** il servizio scrive il contratto in `docs/INTEGRAZIONE-<SERVIZIO>.md`
+  nel proprio repo, con lo stesso schema dei contratti esistenti: a chi si rivolge, URL raw,
+  decisioni non negoziabili, chi fa cosa, endpoint, checklist, registro dei client. Lo aggiunge
+  alla tabella del § 0.2 con una nuova versione di queste linee guida.
+- Comunicazione **solo via API HTTP** sull'URL pubblico, autenticata con account di servizio e
+  token in `.env` (modello: inviti Sestante, contratto SSO § 10). Mai database condivisi, mai
+  reti Docker condivise oltre `agesci-proxy`.
+- Se cambia il contratto, lo si aggiorna nello stesso commit della modifica che lo cambia.
+- Identità comune tra piattaforme: l'**email** verificata (il `sub` OIDC è diverso per ogni
+  piattaforma). Riferimenti a soci: il **codice socio** AGESCI.
+
+## 15. Documentazione del progetto
+
+| Dove | Cosa | Pubblico |
+|---|---|---|
+| `docs/<Nome>_Progettazione.md` | specifica, decisioni | repo |
+| `CLAUDE.md` | guida per gli agenti | repo |
+| `docs/installazione.md` | installazione e aggiornamento sul server | repo |
+| `docs/api/` | API (se ce ne sono), oltre all'OpenAPI generato | repo |
+| `manuale/` | manuale d'uso **per ruolo**, Read the Docs, schermate da dati inventati | sì |
+| `note/` | appunti privati | **no** (escluso da git) |

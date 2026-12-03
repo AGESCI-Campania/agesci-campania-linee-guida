@@ -1,0 +1,71 @@
+# Modello di CI (archetipo A/B). Versioni verificate su prenotazionebase (Tana) v1.0.15, 2026-11-25:
+# riverificarle al momento della copia. Sostituire <progetto> e <sottodominio>.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: postgres:18.7-trixie
+        env:
+          POSTGRES_DB: <progetto>
+          POSTGRES_USER: <progetto>
+          POSTGRES_PASSWORD: <progetto>
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U <progetto> -d <progetto>"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DJANGO_SECRET_KEY: ci-non-segreta
+      DATABASE_URL: postgres://<progetto>:<progetto>@localhost:5432/<progetto>
+    steps:
+      - uses: actions/checkout@v7
+      # setup-uv non pubblica più tag di major mobili: versione esatta
+      - uses: astral-sh/setup-uv@v10.3.3
+      - run: uv python install 3.14
+      # Solo se il progetto usa WeasyPrint
+      - name: Librerie di sistema per i PDF (WeasyPrint)
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libpango-1.0-0 libpangoft2-1.0-0 fonts-dejavu
+      - run: uv sync --frozen
+      - name: Lint
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+          uv run mypy .
+      - name: Migrazioni allineate ai modelli
+        run: uv run python manage.py makemigrations --check --dry-run
+      - name: Test
+        run: uv run pytest
+      - name: Controlli di produzione
+        env:
+          DJANGO_SETTINGS_MODULE: config.settings.prod
+          ALLOWED_HOSTS: <sottodominio>.agescicampania.net
+          LOG_DIR: /tmp/logs
+        run: DJANGO_SECRET_KEY="$(python3 -c 'import secrets; print(secrets.token_urlsafe(50))')" uv run python manage.py check --deploy --fail-level WARNING
+
+  script:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: shellcheck
+        run: shellcheck -x scripts/*.sh deploy/entrypoint.sh
+      - name: Bit eseguibile committato
+        run: test -x scripts/installa.sh && test -x scripts/aggiorna.sh && test -x scripts/backup.sh
+      - name: _comune.sh identico a quello del frontend
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/AGESCI-Campania/agesci-campania-web-frontend/main/scripts/_comune.sh -o /tmp/_comune.sh
+          diff -u /tmp/_comune.sh scripts/_comune.sh
+      - name: Compose valido
+        run: |
+          cp .env.template .env
+          sed -i 's/^POSTGRES_PASSWORD=$/POSTGRES_PASSWORD=ci/' .env
+          docker network create agesci-proxy
+          docker compose config --quiet
+      - name: Build delle immagini
+        run: docker compose build web nginx
