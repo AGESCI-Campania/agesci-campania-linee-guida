@@ -43,8 +43,8 @@ versioni. Le modifiche alla specifica le approva l'utente.
   riferisci: niente scorciatoie autonome, niente dati finti o risultati scritti a mano.
 - Non modificare altri repo dell'organizzazione (frontend, Sestante, tema, linee guida): prepara
   i contenuti e consegnali all'utente.
-- Testi per l'utente in italiano; nomi di dominio in italiano; identificatori generici e commenti
-  tecnici in inglese; nell'interfaccia niente sigle interne né codici di decisione.
+- Testi per l'utente, nomi di dominio, commenti e docstring in italiano (§ 4); nell'interfaccia
+  niente sigle interne né codici di decisione.
 
 ## Stato e fasi
 

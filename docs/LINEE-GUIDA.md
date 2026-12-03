@@ -104,15 +104,15 @@ Procedura passo passo: [`NUOVO-PROGETTO.md`](NUOVO-PROGETTO.md).
 
 ### 3.2 File obbligatori nella root
 
-| File | Contenuto |
-|---|---|
-| `LICENSE` | MIT, `Copyright (c) <anno> Andrea Bruno`, salvo librerie che impongano altra licenza open source (da motivare nella specifica) |
-| `README.md` | badge shields.io (§ 3.3), cosa fa, per chi, stack, avvio in sviluppo, link a specifica, installazione e manuale |
-| `CLAUDE.md` | dal modello; versione delle linee guida; deroghe |
-| `CHANGELOG.md` | `## vX.Y.Z — AAAA-MM-GG`, sezione `## Non rilasciato` in testa, variabili nuove di `.env.template` indicate esplicitamente |
-| `.gitignore` | dal modello [`modelli/gitignore`](../modelli/gitignore) |
-| `.env.template` | tutte le variabili, vuote o con default sicuro, ciascuna con un commento |
-| `docs/<Nome>_Progettazione.md` | la specifica |
+| File | Contenuto | Archetipi (§ 5.3) |
+|---|---|---|
+| `LICENSE` | MIT, `Copyright (c) <anno> Andrea Bruno`, salvo librerie che impongano altra licenza open source (da motivare nella specifica) | tutti |
+| `README.md` | badge shields.io (§ 3.3), cosa fa, per chi, stack, avvio in sviluppo, link a specifica, installazione e manuale | tutti |
+| `CLAUDE.md` | dal modello; versione delle linee guida; deroghe | tutti |
+| `CHANGELOG.md` | `## vX.Y.Z — AAAA-MM-GG`, sezione `## Non rilasciato` in testa, variabili nuove di `.env.template` indicate esplicitamente. Una libreria con documentazione pubblicata **PUÒ** tenerlo nella documentazione (es. `docs/changelog.md`) | A, B, D, E; C **DOVREBBE** |
+| `.gitignore` | dal modello [`modelli/gitignore`](../modelli/gitignore) | tutti |
+| `.env.template` | tutte le variabili, vuote o con default sicuro, ciascuna con un commento | A, B, C |
+| `<Nome>_Progettazione.md` | la specifica, in `docs/` (**PUÒ** stare nella root nei repo esistenti) | A, B, D; C ed E **DOVREBBERO** averla se prendono decisioni proprie |
 
 ### 3.3 Badge del README
 
@@ -129,8 +129,11 @@ facoltativo lo stato del progetto. Esempi in [`modelli/README.md`](../modelli/RE
 ## 4. Lingua
 
 - **Interfaccia, email, manuale, messaggi degli script, documentazione**: italiano.
-- **Nomi di dominio** (modelli, campi, servizi): italiano (`Prenotazione`, `Diario`, `Nomina`).
-- **Identificatori generici e commenti tecnici**: inglese. Docstring brevi in italiano per le parti di dominio.
+- **Nomi di dominio** (modelli, campi, servizi, funzioni di dominio): italiano (`Prenotazione`,
+  `Diario`, `Nomina`, `diari_visibili`).
+- **Commenti e docstring**: italiano, brevi. È la prassi di tutti i repo esistenti.
+- **Identificatori tecnici generici** (`client`, `payload`, `retry`, nomi imposti da librerie):
+  **PUÒ** restare l'inglese. Non si traducono i nomi che vengono dalle librerie.
 - Nell'interfaccia **niente sigle interne** (CSQ, CRP, PGV, D-xx): si scrive per esteso
   («Capo Squadriglia», «Capo Reparto», «Pattuglia GV»). Le sigle restano nel codice.
 - Commit in italiano, prefisso convenzionale (`feat:`, `fix:`, `docs:`, `chore:`, `perf:`, `style:`).
@@ -338,6 +341,10 @@ I test **DEVONO** coprire permessi, visibilità, transizioni di stato e calcoli 
    va in produzione (la pagina Aggiornamenti legge `releases/latest`). Le librerie in pre-release
    (tema 3.x) sono l'eccezione.
 4. Sul server solo `scripts/aggiorna.sh`.
+
+Vale per gli archetipi A, B, D, E. Un servizio configurato (C) **PUÒ** non usare release e
+aggiornarsi con `git pull` dal proprio `aggiorna.sh` (com'è Sestante); in quel caso ogni commit su
+`main` è di fatto in produzione e va trattato come tale.
 
 ## 13. Lavorare con Claude Code (e altri agenti)
 
