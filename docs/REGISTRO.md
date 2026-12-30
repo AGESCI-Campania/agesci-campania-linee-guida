@@ -10,7 +10,7 @@ linee guida. I registri tecnici restano nei contratti: sottodomini e alias nel f
 | Frontend web (Caddy) | `agesci-campania-web-frontend` | C | — | v1.1 | proprietario del contratto `INTEGRAZIONE.md`; deroga § 3.2 (nessuna specifica separata: le decisioni sono nel `CLAUDE.md`); versioni con tag senza GitHub Release, aggiornamento con `git pull` (§ 12); dalla v1.1.0 il contratto rende obbligatori `_comune.sh` identico e `backup.sh` con timer |
 | Sestante (SSO, Authentik) | `sestante` | C | `auth` | v1.1 | proprietario del contratto `INTEGRAZIONE-SSO.md`; non usa release (aggiornamento con `git pull`, ammesso dal § 12); deroga § 3.2 (nessun `CHANGELOG.md`); specifica nella root; MFA con Google/Apple (D-13) da rivedere rispetto al § 8 |
 | Plancia – Guidoncini Verdi | `plancia` | B | `plancia` | da dichiarare | CI solo per il manuale (manca la CI di § 11) e badge CI; usa Celery + Redis |
-| Tana – Prenotazioni Base Aiello | `prenotazionebase` | A | `baseaiello` | v1.1 | nome del repo diverso da quello della piattaforma; `aggiorna.sh` passa al tag della release invece di `git pull --ff-only` (§ 10), in attesa della modifica del contratto del frontend § 3 |
+| Tana – Prenotazioni Base Aiello | `prenotazionebase` | A | `baseaiello` | v1.1 | nome del repo diverso da quello della piattaforma; `aggiorna.sh` passa al tag della release (ammesso dal contratto del frontend § 3) |
 | Tema Django | `django-agesci-campania-theme` | E | — | da dichiarare | proprietario del contratto dell'interfaccia; pre-release 3.x ammessa; test senza pytest/ruff/mypy (deroga da registrare); Python 3.12 → 3.14 da fare |
 
 «da dichiarare»: il progetto non ha ancora la riga `Linee guida: vX.Y` nel `CLAUDE.md` (azione
