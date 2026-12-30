@@ -7,7 +7,7 @@ linee guida. I registri tecnici restano nei contratti: sottodomini e alias nel f
 
 | Piattaforma | Repo | Archetipo | Sottodominio | Linee guida | Deroghe e note |
 |---|---|---|---|---|---|
-| Frontend web (Caddy) | `agesci-campania-web-frontend` | C | — | da dichiarare | proprietario del contratto `INTEGRAZIONE.md`; manca la CI (§ 11) e il `CHANGELOG.md` |
+| Frontend web (Caddy) | `agesci-campania-web-frontend` | C | — | v1.0 | proprietario del contratto `INTEGRAZIONE.md`; deroga § 3.2 (nessuna specifica separata: le decisioni sono nel `CLAUDE.md`); versioni con tag senza GitHub Release, aggiornamento con `git pull` (§ 12); dalla v1.1.0 il contratto rende obbligatori `_comune.sh` identico e `backup.sh` con timer |
 | Sestante (SSO, Authentik) | `sestante` | C | `auth` | da dichiarare | proprietario del contratto `INTEGRAZIONE-SSO.md`; non usa release (aggiornamento con `git pull`, ammesso dal § 12); manca la CI (§ 11) |
 | Plancia – Guidoncini Verdi | `plancia` | B | `plancia` | da dichiarare | CI solo per il manuale (manca la CI di § 11) e badge CI; usa Celery + Redis |
 | Tana – Prenotazioni Base Aiello | `prenotazionebase` | A | `baseaiello` | da dichiarare | nome del repo diverso da quello della piattaforma; il `CLAUDE.md` indica commenti in inglese ma il codice è in italiano (§ 4) |
