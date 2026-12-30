@@ -29,7 +29,7 @@ Dal più vincolante al meno vincolante:
    bene, si cambia il contratto nel suo repo.
    | Contratto | Repo | URL pubblico (raw) |
    |---|---|---|
-   | Reverse proxy, rete Docker, header, script di installazione e aggiornamento, systemd | `agesci-campania-web-frontend` | <https://raw.githubusercontent.com/AGESCI-Campania/agesci-campania-web-frontend/main/docs/INTEGRAZIONE.md> |
+   | Reverse proxy, rete Docker, header, script di installazione, aggiornamento e backup, systemd | `agesci-campania-web-frontend` | <https://raw.githubusercontent.com/AGESCI-Campania/agesci-campania-web-frontend/main/docs/INTEGRAZIONE.md> |
    | Login SSO, ruoli globali, MFA, foto profilo, inviti | `sestante` | <https://raw.githubusercontent.com/AGESCI-Campania/sestante/main/docs/INTEGRAZIONE-SSO.md> |
    | Interfaccia Django (Bootstrap 6, blocchi, form, allauth) | `django-agesci-campania-theme` | <https://django-agesci-campania-theme.readthedocs.io/it/latest/llms.txt> |
 2. **Queste linee guida** (default comuni).
@@ -300,9 +300,11 @@ del frontend. In una riga ciascuno:
   `agesci-proxy` con alias `<progetto>-<servizio>`; nessuna porta pubblicata; niente TLS nel progetto.
 - nginx interno: `X-Forwarded-Proto $http_x_forwarded_proto`, mai `$scheme`.
 - `restart: unless-stopped` e `healthcheck` su tutti i servizi; unit systemd generate dagli script.
-- `scripts/installa.sh`, `scripts/aggiorna.sh` (più `backup.sh` con timer), eseguiti come utente
+- `scripts/installa.sh`, `scripts/aggiorna.sh` e `scripts/backup.sh`, eseguiti come utente
   `agesci` senza sudo; `scripts/_comune.sh` **copia identica** di quello del frontend, le funzioni
   del progetto in `scripts/_<progetto>.sh`.
+- Backup notturno con timer systemd installato da `installa_timer_systemd` di `_comune.sh`, non da
+  una funzione propria del progetto.
 - Il blocco Caddy e il blueprint Sestante si **preparano** e si consegnano: i repo del frontend e
   di Sestante si modificano solo su richiesta esplicita.
 

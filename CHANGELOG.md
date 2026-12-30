@@ -5,6 +5,18 @@ cambiato e quali **azioni** devono fare i maintainer dei progetti per restare co
 
 ## Non rilasciato
 
+### Cambiato
+
+- § 0.2 e § 10 allineati al contratto del frontend v1.1.0: `backup.sh` è uno dei tre script
+  obbligatori e il suo timer si installa con `installa_timer_systemd` di `_comune.sh`.
+- `modelli/env.template`: `BACKUP_DIR` e `BACKUP_GIORNI` commentate, come chiede il contratto (§ 3).
+
+### Azioni per i progetti
+
+1. Ricopiare `scripts/_comune.sh` dal frontend e installare il timer del backup con
+   `installa_timer_systemd`, togliendo l'eventuale funzione propria da `scripts/_<progetto>.sh`.
+2. In `.env.template` commentare `BACKUP_DIR` e `BACKUP_GIORNI`.
+
 ## v1.0 — 2026-12-03
 
 Prima versione, ricavata dalle convenzioni già in uso in `agesci-campania-web-frontend`,
