@@ -5,6 +5,8 @@ cambiato e quali **azioni** devono fare i maintainer dei progetti per restare co
 
 ## Non rilasciato
 
+## v1.1 — 2026-12-30
+
 ### Cambiato
 
 - § 0.2 e § 10 allineati al contratto del frontend v1.1.0: `backup.sh` è uno dei tre script

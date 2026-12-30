@@ -1,6 +1,6 @@
 # Linee guida comuni delle piattaforme AGESCI Campania
 
-**Versione 1.0** — vedi [`CHANGELOG.md`](../CHANGELOG.md) per la storia e le azioni richieste ai progetti.
+**Versione 1.1** — vedi [`CHANGELOG.md`](../CHANGELOG.md) per la storia e le azioni richieste ai progetti.
 
 Regole comuni a tutti i progetti software dell'organizzazione
 [`AGESCI-Campania`](https://github.com/AGESCI-Campania): piattaforme web, servizi, app, librerie.
