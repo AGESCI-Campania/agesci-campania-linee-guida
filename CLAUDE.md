@@ -34,6 +34,9 @@ dall'URL raw di `main`: **ciò che si pubblica su `main` vale subito per tutti**
 - Licenza MIT, copyright Andrea Bruno. Testi in italiano. Commit `docs:`/`feat:`/`fix:` in italiano.
 - Non modificare altri repo dell'organizzazione da qui: preparare il testo e consegnarlo all'utente.
 - Una regola nuova si scrive solo se approvata dall'utente: proporla, non introdurla.
+- Le issue si aprono con `gh issue create --project "Segnalazioni AGESCI Campania"` e un'etichetta
+  tra `bug`, `richiesta` e `sicurezza`. I repo sono pubblici: mai dati personali nelle issue; le
+  vulnerabilità si segnalano solo in privato dalla scheda Security.
 
 ## Rilascio
 
