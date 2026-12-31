@@ -1,6 +1,6 @@
 # Linee guida comuni delle piattaforme AGESCI Campania
 
-**Versione 1.1** — vedi [`CHANGELOG.md`](../CHANGELOG.md) per la storia e le azioni richieste ai progetti.
+**Versione 1.2** — vedi [`CHANGELOG.md`](../CHANGELOG.md) per la storia e le azioni richieste ai progetti.
 
 Regole comuni a tutti i progetti software dell'organizzazione
 [`AGESCI-Campania`](https://github.com/AGESCI-Campania): piattaforme web, servizi, app, librerie.
@@ -184,6 +184,8 @@ Il deploy degli archetipi A, B, C segue comunque il contratto del frontend.
 - **Celery + Redis**: solo con lavori asincroni pesanti o code (PDF massivi, chiamate a API esterne).
   Per sole scadenze periodiche **DOVREBBE** bastare un comando `manage.py scheduler` in un servizio
   del compose (modello Tana).
+  Healthcheck di beat: `inspect ping` su `celerybeat@<host>`, con beat avviato con
+  `--enable-remote-control` (verificato con Celery 5.7.0).
 - **Wagtail**: solo se c'è un sito con contenuti redazionali.
 - **Firebase** (Google Workspace for Non Profit): valutabile per app mobili; da decidere in analisi.
 
@@ -214,6 +216,13 @@ frontend (Docker sul server).
 - Pagine d'errore (403, 404, 500, CSRF, manutenzione) **statiche e autonome**: niente
   `{% extends %}`, niente database, CSS inline.
 - CSP con `SECURE_CSP` di Django, uguale in sviluppo, test e produzione; niente `eval` né `blob:`.
+- Archetipo B: le pagine della SPA servite da nginx hanno la stessa protezione, in un file incluso
+  in ogni `location` che serve file statici (un `add_header` nella `location` annulla quelli
+  ereditati).
+- `form-action` della CSP ammette l'host di Sestante e degli altri provider attivi; il login si
+  riprova a ogni provider aggiunto.
+- Con django-ninja, `"ninja"` va in `INSTALLED_APPS`: altrimenti `/docs` carica Swagger da un CDN,
+  bloccato dalla CSP.
 - `manage.py check --deploy --fail-level WARNING` pulito con le settings di produzione.
 
 ### 6.2 Email
@@ -261,6 +270,9 @@ in CI `makemigrations --check --dry-run`. Le migrazioni le applica solo il conta
   associativi trattano i dati su delega. Una piattaforma tratta solo i dati necessari al suo scopo.
 - **Minorenni**: dati e foto dei ragazzi solo se indispensabili; permessi a livello di oggetto;
   MFA obbligatoria per i ruoli che li vedono; file mai serviti da `/media/` pubblico.
+- Con MFA obbligatoria, chi entra senza password (es. da un invito) **DEVE** poter attivare la prima
+  MFA: con la riconferma via codice email di allauth, oppure togliendo la riconferma solo a chi non
+  ha né password né MFA, mai durante un'impersonazione (esempio: `PlanciaAccountAdapter` di Plancia).
 - File privati (ricevute, allegati, foto) in uno storage separato, serviti dopo il controllo dei
   permessi (`X-Accel-Redirect` dell'nginx interno o vista dedicata).
 - Audit trail su transizioni di stato, valutazioni, decisioni e modifiche a dati sensibili.

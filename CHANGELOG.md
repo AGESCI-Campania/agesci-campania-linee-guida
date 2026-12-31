@@ -5,6 +5,27 @@ cambiato e quali **azioni** devono fare i maintainer dei progetti per restare co
 
 ## Non rilasciato
 
+## v1.2 — 2026-12-31
+
+Dall'esperienza di Plancia 3.1.0.
+
+### Cambiato
+
+- § 5.4: esempio di healthcheck per Celery beat (già richiesto dal § 10).
+- § 6.1: CSP anche sulle pagine della SPA servite da nginx (archetipo B); `form-action` con l'host
+  di Sestante e degli altri provider attivi; `"ninja"` in `INSTALLED_APPS` con django-ninja.
+- § 8: con MFA obbligatoria, chi entra senza password deve poter attivare la prima MFA.
+
+### Azioni per i progetti
+
+1. Archetipi A e B: se la MFA è obbligatoria, provare la prima attivazione con un utente senza
+   password (es. entrato da un invito).
+2. Archetipi A e B: controllare che `form-action` ammetta `https://auth.agescicampania.net` e gli
+   altri provider attivi, e provare il login con ciascuno.
+3. Archetipo B: controllare che ogni `location` di nginx che serve file della SPA includa le
+   intestazioni di sicurezza e, con django-ninja, che `"ninja"` sia in `INSTALLED_APPS`.
+4. Archetipi C, D, E: nessuna.
+
 ## v1.1 — 2026-12-30
 
 ### Cambiato
