@@ -10,7 +10,7 @@ prima di avviare il lavoro e ogni volta che si toccano struttura, stack, autenti
 rilascio (versione sempre aggiornata):
 <https://raw.githubusercontent.com/AGESCI-Campania/agesci-campania-linee-guida/main/docs/LINEE-GUIDA.md>
 
-- **Linee guida: v1.3** — se la versione pubblicata è più recente, leggere le «Azioni per i
+- **Linee guida: v1.4** — se la versione pubblicata è più recente, leggere le «Azioni per i
   progetti» nel suo `CHANGELOG.md` e segnalarle all'utente; non applicarle senza conferma.
 - **Archetipo**: <A | B | C | D | E> (§ 5.3).
 - Contratti vincolanti (leggerli prima di toccare compose, nginx, impostazioni HTTP, script, login):

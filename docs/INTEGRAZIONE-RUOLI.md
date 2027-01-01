@@ -66,7 +66,7 @@ Content-Type: application/json
 | `esito` | `trovata`, `non_trovata`, `ambigua` |
 | `riconosciuta_per` | `uid` o `email`; `null` se non `trovata` |
 | `attiva` | `false` se l'account locale è disattivato, con `ruoli` vuoto; `null` se non `trovata` |
-| `ruoli` | vuoto anche per chi ha un account ma nessun ruolo valido, e se non `trovata` |
+| `ruoli` | vuoto anche per chi ha un account ma nessun ruolo valido, salvo le esclusioni del § 5, e se non `trovata` |
 | `origine` | `locale`, oppure `sestante` per un ruolo globale ricevuto dal login |
 | `ambito` | testo leggibile (gruppo, zona, edizione) o `null`; mai nomi di persone |
 | `dal`, `al` | `AAAA-MM-GG`, `al` compreso; `null` se la piattaforma non ha la data. Mai inventate |
@@ -78,7 +78,8 @@ Content-Type: application/json
 2. Altrimenti per email, senza distinguere le maiuscole, per chi non è mai entrato con Sestante.
 3. Se l'account trovato per email ha un altro `uid` di Sestante, o ce n'è più d'uno: `ambigua`.
 
-Se l'account riconosciuto è escluso dal § 5, l'esito è `non_trovata` e la ricerca si ferma.
+Le esclusioni del § 5 vengono prima di `ambigua`: se l'account trovato, o uno di quelli trovati per
+email, è escluso, l'esito è `non_trovata` e la ricerca si ferma.
 
 ## 5. Regole non negoziabili
 
@@ -86,6 +87,9 @@ Se l'account riconosciuto è escluso dal § 5, l'esito è `non_trovata` e la ric
   piattaforma decide i permessi.
 - Mai ruoli o dati di minorenni: è `non_trovata` chi ha solo ruoli da ragazzo, anche revocati, scaduti
   o con l'account disattivato, e chi è registrato come ragazzo.
+- Nel dubbio si esclude: è `non_trovata` anche chi la piattaforma non può riconoscere come adulto
+  dai propri dati (per esempio un account senza anagrafica e senza ruoli da adulto, neanche
+  passati). Ogni piattaforma scrive nella propria specifica da che cosa riconosce un adulto.
 - Mai superutenti e account tecnici: `non_trovata`.
 - Niente codice socio, telefono, data di nascita né elenco completo delle persone.
 
@@ -120,8 +124,8 @@ campo o cambiarne il significato richiede la v2, con un indirizzo nuovo.
 - [ ] endpoint, `TIMONE_RUOLI_TOKEN` in `.env.template`, `docs/installazione.md`
 - [ ] informativa aggiornata
 - [ ] test: uid, email, ambigua, non trovata, disattivato, revocato, scaduto, minorenni (anche
-      revocati), superutente, `uid` di un altro provider, token assente ed errato, oltre 100,
-      numero di query
+      revocati), account di cui non si sa se sia di un adulto, account escluso con un altro `uid`,
+      superutente, `uid` di un altro provider, token assente ed errato, oltre 100, numero di query
 - [ ] riga nel registro (§ 9), consegnata all'utente
 
 ## 9. Registro

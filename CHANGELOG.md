@@ -5,6 +5,20 @@ cambiato e quali **azioni** devono fare i maintainer dei progetti per restare co
 
 ## Non rilasciato
 
+## v1.4 — 2027-01-01
+
+### Cambiato
+
+- `INTEGRAZIONE-RUOLI.md` § 3, § 5 e § 8: è `non_trovata` anche chi la piattaforma non può
+  riconoscere come adulto.
+- `INTEGRAZIONE-RUOLI.md` § 4 e § 8: le esclusioni del § 5 vengono prima di `ambigua`.
+
+### Azioni per i progetti
+
+1. Plancia e Tana: scrivere nella specifica da che cosa si riconosce un adulto, e aggiungere i due
+   test.
+2. Altri progetti: nessuna.
+
 ## v1.3 — 2027-01-01
 
 ### Aggiunto
