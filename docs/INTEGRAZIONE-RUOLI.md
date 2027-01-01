@@ -133,4 +133,4 @@ campo o cambiarne il significato richiede la v2, con un indirizzo nuovo.
 | Piattaforma | Codice | Indirizzo | Stato |
 |---|---|---|---|
 | Tana | `tana` | `https://baseaiello.agescicampania.net/api/integrazioni/v1/ruoli` | realizzato (v1.0.20), da attivare con il token |
-| Plancia | `plancia` | `https://plancia.agescicampania.net/api/integrazioni/v1/ruoli` | realizzato (v3.3.0), da attivare con il token |
+| Plancia | `plancia` | `https://plancia.agescicampania.net/api/integrazioni/v1/ruoli` | attivo |
