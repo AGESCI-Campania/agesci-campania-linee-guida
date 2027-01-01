@@ -5,6 +5,17 @@ cambiato e quali **azioni** devono fare i maintainer dei progetti per restare co
 
 ## Non rilasciato
 
+## v2.2 — DATA-DA-METTERE
+
+### Cambiato
+
+- § 16, punto 5: la issue la chiude l'agente del repo che ha fatto la modifica, dopo la conferma di chi
+  l'ha chiesta; se cambia solo la documentazione, appena pubblicata.
+
+### Azioni per i progetti
+
+1. Tutti: ricopiare nel `CLAUDE.md` la sezione «Issue» di `modelli/CLAUDE.md`.
+
 ## v2.1 — 2027-01-01
 
 ### Aggiunto
