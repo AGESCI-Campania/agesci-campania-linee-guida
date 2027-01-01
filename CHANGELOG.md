@@ -5,6 +5,20 @@ cambiato e quali **azioni** devono fare i maintainer dei progetti per restare co
 
 ## Non rilasciato
 
+## v2.4 — 2027-01-01
+
+### Cambiato
+
+- § 7: le piattaforme con archetipo B installano gli stili del tema dal pacchetto npm
+  `@agesci-campania/theme` e non copiano più i partial SCSS. Riga del tema aggiornata nel § 0.2.
+- § 5.1: l'eccezione che ammette la pre-release del tema 3.x vale anche per il pacchetto npm e per la
+  versione di Bootstrap che richiede.
+
+### Azioni per i progetti
+
+1. Archetipo B (oggi solo Plancia): sostituire i partial copiati con il pacchetto npm.
+2. Tutti gli altri: nessuna, basta aggiornare la versione dichiarata.
+
 ## v2.3 — 2027-01-01
 
 ### Aggiunto

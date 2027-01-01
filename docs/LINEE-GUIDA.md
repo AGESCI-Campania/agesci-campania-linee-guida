@@ -1,6 +1,6 @@
 # Linee guida comuni delle piattaforme AGESCI Campania
 
-**Versione 2.3** — vedi [`CHANGELOG.md`](../CHANGELOG.md) per la storia e le azioni richieste ai progetti.
+**Versione 2.4** — vedi [`CHANGELOG.md`](../CHANGELOG.md) per la storia e le azioni richieste ai progetti.
 
 Regole comuni a tutti i progetti software dell'organizzazione
 [`AGESCI-Campania`](https://github.com/AGESCI-Campania): piattaforme web, servizi, app, librerie.
@@ -31,7 +31,7 @@ Dal più vincolante al meno vincolante:
    |---|---|---|
    | Reverse proxy, rete Docker, header, script di installazione, aggiornamento e backup, systemd | `agesci-campania-web-frontend` | <https://raw.githubusercontent.com/AGESCI-Campania/agesci-campania-web-frontend/main/docs/INTEGRAZIONE.md> |
    | Login SSO, ruoli globali, MFA, foto profilo, inviti | `sestante` | <https://raw.githubusercontent.com/AGESCI-Campania/sestante/main/docs/INTEGRAZIONE-SSO.md> |
-   | Interfaccia Django (Bootstrap 6, blocchi, form, allauth) | `django-agesci-campania-theme` | <https://django-agesci-campania-theme.readthedocs.io/it/latest/llms.txt> |
+   | Interfaccia: app Django (Bootstrap 6, blocchi, form, allauth) e stili per le SPA (pacchetto npm) | `django-agesci-campania-theme` | <https://django-agesci-campania-theme.readthedocs.io/it/latest/llms.txt> |
    | Ruoli locali comunicati a Timone, facoltativo (§ 9) | `agesci-campania-linee-guida` | <https://raw.githubusercontent.com/AGESCI-Campania/agesci-campania-linee-guida/main/docs/INTEGRAZIONE-RUOLI.md> |
 2. **Queste linee guida** (default comuni).
 3. **Specifica del progetto** (`docs/<Nome>_Progettazione.md`): prevale su queste linee guida solo
@@ -148,7 +148,8 @@ facoltativo lo stato del progetto. Esempi in [`modelli/README.md`](../modelli/RE
   al momento della scrittura.
 - Si usa l'ultima versione stabile delle dipendenze principali al momento dell'avvio; le
   pre-release solo se motivate (es. il tema 3.x, unica pre-release ammessa con
-  `prerelease = "explicit"` di uv).
+  `prerelease = "explicit"` di uv; l'eccezione vale anche per il suo pacchetto npm e per la versione
+  di Bootstrap che richiede).
 - Immagini Docker sempre con tag fissato (mai `:latest`).
 
 ### 5.2 Base comune (progetti Python)
@@ -257,8 +258,10 @@ in CI `makemigrations --check --dry-run`. Le migrazioni le applica solo il conta
 - Archetipo A: **`django-agesci-campania-theme`** installato con uv, regole nel suo `llms.txt`
   (contratto, § 0.2). Il tema 3.x è su Bootstrap 6 alpha: niente classi o JavaScript di
   Bootstrap 5.
-- Archetipo B: la SPA copia i partial SCSS del tema (non li modifica: li ricopia) e usa la stessa
-  versione di Bootstrap del tema.
+- Archetipo B: la SPA installa gli stili del tema dal pacchetto npm **`@agesci-campania/theme`**, a
+  versione esatta, con la versione di Bootstrap che il pacchetto richiede. I partial **NON** si copiano
+  nel progetto; gli stili propri stanno in un foglio a parte, dopo quelli del tema. Uso:
+  <https://django-agesci-campania-theme.readthedocs.io/it/latest/npm.html>.
 - Colori solo dalla palette ufficiale (Manuale Immagine Coordinata AGESCI 2011, già nel tema);
   rosso Pantone 032C = `#EF3340`. Colore primario per **branca** (`generico, capi, lc, eg, rs, …`).
 - Loghi: AGESCI nazionale, Regione Campania, Zone, Gruppi — dai materiali ufficiali, non ridisegnati.

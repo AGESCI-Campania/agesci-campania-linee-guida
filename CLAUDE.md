@@ -49,4 +49,5 @@ una versione precisa (`.../agesci-campania-linee-guida/vX.Y/docs/LINEE-GUIDA.md`
 Dopo ogni release aprire in automatico, senza chiedere conferma, una issue in ogni repo di
 `docs/REGISTRO.md` (etichetta `richiesta`, § 16 punto 9): versione uscita, cosa cambia, le «Azioni per i progetti» che lo riguardano e il link alla
 release. Se per quel progetto non c'è nessuna azione, la issue chiede solo di aggiornare la versione
-dichiarata. Si chiude quando il progetto dichiara la versione nuova e la riga del registro è aggiornata.
+dichiarata. Se nel repo c'è già una issue aperta sullo stesso lavoro, non aprirne un'altra: aggiungere
+lì un commento. Si chiude quando il progetto dichiara la versione nuova e la riga del registro è aggiornata.
