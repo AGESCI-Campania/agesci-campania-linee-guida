@@ -21,6 +21,8 @@ dall'URL raw di `main`: **ciò che si pubblica su `main` vale subito per tutti**
 - **Niente doppioni dei contratti**: `INTEGRAZIONE.md` (frontend), `INTEGRAZIONE-SSO.md`
   (Sestante) e `llms.txt` del tema sono la fonte; qui solo un riassunto di una riga e il
   rimando. Se un contratto cambia e una riga qui diventa falsa, si corregge la riga.
+  Eccezione: il contratto `docs/INTEGRAZIONE-RUOLI.md` (ruoli locali comunicati a Timone) ha la
+  fonte qui, perché il servizio lo offrono più piattaforme; qui sta anche il suo registro (§ 9).
 - I numeri di paragrafo (`§ n.m`) di `LINEE-GUIDA.md` sono citati dai `CLAUDE.md` dei progetti
   nelle deroghe: non rinumerare; una sezione nuova va in fondo, una sezione eliminata resta con
   «(abrogato in vX.Y)».

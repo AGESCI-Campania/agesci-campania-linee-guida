@@ -1,6 +1,6 @@
 # Linee guida comuni delle piattaforme AGESCI Campania
 
-**Versione 1.2** — vedi [`CHANGELOG.md`](../CHANGELOG.md) per la storia e le azioni richieste ai progetti.
+**Versione 1.3** — vedi [`CHANGELOG.md`](../CHANGELOG.md) per la storia e le azioni richieste ai progetti.
 
 Regole comuni a tutti i progetti software dell'organizzazione
 [`AGESCI-Campania`](https://github.com/AGESCI-Campania): piattaforme web, servizi, app, librerie.
@@ -32,6 +32,7 @@ Dal più vincolante al meno vincolante:
    | Reverse proxy, rete Docker, header, script di installazione, aggiornamento e backup, systemd | `agesci-campania-web-frontend` | <https://raw.githubusercontent.com/AGESCI-Campania/agesci-campania-web-frontend/main/docs/INTEGRAZIONE.md> |
    | Login SSO, ruoli globali, MFA, foto profilo, inviti | `sestante` | <https://raw.githubusercontent.com/AGESCI-Campania/sestante/main/docs/INTEGRAZIONE-SSO.md> |
    | Interfaccia Django (Bootstrap 6, blocchi, form, allauth) | `django-agesci-campania-theme` | <https://django-agesci-campania-theme.readthedocs.io/it/latest/llms.txt> |
+   | Ruoli locali comunicati a Timone, facoltativo (§ 9) | `agesci-campania-linee-guida` | <https://raw.githubusercontent.com/AGESCI-Campania/agesci-campania-linee-guida/main/docs/INTEGRAZIONE-RUOLI.md> |
 2. **Queste linee guida** (default comuni).
 3. **Specifica del progetto** (`docs/<Nome>_Progettazione.md`): prevale su queste linee guida solo
    dove registra una deroga esplicita (§ 0.3).
@@ -295,6 +296,9 @@ in CI `makemigrations --check --dry-run`. Le migrazioni le applica solo il conta
   prenotano). Il login locale di utenti che hanno l'SSO si disattiva solo su decisione esplicita.
 - Ruoli locali come **nomine** con validità (attiva, scadenza), più ruoli per utente; tabella dei
   ranghi se c'è impersonazione (si impersona solo chi ha rango uguale o inferiore).
+- Una piattaforma con ruoli locali **PUÒ** comunicarli a Timone; se lo fa, **DEVE** seguire
+  [`INTEGRAZIONE-RUOLI.md`](INTEGRAZIONE-RUOLI.md). I ruoli locali restano gestiti solo nella
+  piattaforma.
 - I ruoli associativi degli adulti sono in **diarchia** (due persone, possibilmente uomo e donna,
   un posto può essere vacante): il modello dati **DEVE** permettere due titolari e un posto vacante.
 - Permessi nuovi senza indicazione diversa: al ruolo amministrativo locale più alto (es.
@@ -385,12 +389,15 @@ integrazioni nuove tra piattaforme:
   nel proprio repo, con lo stesso schema dei contratti esistenti: a chi si rivolge, URL raw,
   decisioni non negoziabili, chi fa cosa, endpoint, checklist, registro dei client. Lo aggiunge
   alla tabella del § 0.2 con una nuova versione di queste linee guida.
+- Se lo stesso servizio lo offrono più piattaforme, il contratto è unico e sta in queste linee guida
+  (oggi [`INTEGRAZIONE-RUOLI.md`](INTEGRAZIONE-RUOLI.md)).
 - Comunicazione **solo via API HTTP** sull'URL pubblico, autenticata con account di servizio e
   token in `.env` (modello: inviti Sestante, contratto SSO § 10). Mai database condivisi, mai
   reti Docker condivise oltre `agesci-proxy`.
 - Se cambia il contratto, lo si aggiorna nello stesso commit della modifica che lo cambia.
-- Identità comune tra piattaforme: l'**email** verificata (il `sub` OIDC è diverso per ogni
-  piattaforma). Riferimenti a soci: il **codice socio** AGESCI.
+- Identità comune tra piattaforme: il `sub` di Sestante, uguale su tutte con
+  `sub_mode: hashed_user_id` (è il campo `uid` dell'utente); per chi non è mai entrato con Sestante,
+  l'**email** verificata. Riferimenti a soci: il **codice socio** AGESCI.
 
 ## 15. Documentazione del progetto
 

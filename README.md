@@ -1,6 +1,6 @@
 # Linee guida delle piattaforme AGESCI Campania
 
-[![Linee guida](https://img.shields.io/badge/linee%20guida-v1.2-6F2C91.svg)](CHANGELOG.md)
+[![Linee guida](https://img.shields.io/badge/linee%20guida-v1.3-6F2C91.svg)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Lingua](https://img.shields.io/badge/lingua-italiano-009246.svg)](docs/LINEE-GUIDA.md)
 [![Per agenti](https://img.shields.io/badge/Claude%20Code-ready-D97757.svg)](skills/agesci-campania-piattaforme/SKILL.md)
@@ -17,6 +17,7 @@ la versione cambia.
 | [`docs/LINEE-GUIDA.md`](docs/LINEE-GUIDA.md) | **le regole**: processo, repo, lingua, stack, Django, interfaccia, dati, SSO, deploy, CI, release, agenti, integrazioni |
 | [`docs/DOMINIO.md`](docs/DOMINIO.md) | struttura dell'associazione, diarchia, ruoli, censimento, trappole degli export |
 | [`docs/NUOVO-PROGETTO.md`](docs/NUOVO-PROGETTO.md) | checklist per avviare un progetto, dall'analisi alla produzione |
+| [`docs/INTEGRAZIONE-RUOLI.md`](docs/INTEGRAZIONE-RUOLI.md) | contratto facoltativo: ruoli locali comunicati a Timone |
 | [`docs/REGISTRO.md`](docs/REGISTRO.md) | progetti esistenti, archetipo, conformità |
 | [`modelli/`](modelli/) | file da copiare in un progetto nuovo (`CLAUDE.md`, `.gitignore`, CI, mise, …) |
 | [`skills/agesci-campania-piattaforme/`](skills/agesci-campania-piattaforme/SKILL.md) | skill per Claude Code e agenti compatibili |
@@ -27,6 +28,7 @@ richiamate: reverse proxy e deploy in
 [`agesci-campania-web-frontend`](https://github.com/AGESCI-Campania/agesci-campania-web-frontend/blob/main/docs/INTEGRAZIONE.md),
 SSO in [`sestante`](https://github.com/AGESCI-Campania/sestante/blob/main/docs/INTEGRAZIONE-SSO.md),
 interfaccia nel [tema Django](https://django-agesci-campania-theme.readthedocs.io/it/latest/llms.txt).
+Fa eccezione il contratto sui ruoli locali, offerto da più piattaforme e quindi tenuto qui.
 
 ## Come si usa
 

@@ -6,6 +6,7 @@ Sequenza operativa. Le regole sono in [`LINEE-GUIDA.md`](LINEE-GUIDA.md); qui c'
 
 - [ ] Scopo, utenti, ruoli (globali da Sestante, locali della piattaforma), livello associativo
       (gruppo, zona, regione) — vedi [`DOMINIO.md`](DOMINIO.md).
+- [ ] La piattaforma ha ruoli locali da comunicare a Timone? (§ 9)
 - [ ] Dati trattati, in particolare dati di minorenni; tempi di conservazione.
 - [ ] Archetipo (§ 5.3) e componenti facoltativi (Celery, Wagtail, Firebase…), con motivazione.
 - [ ] Integrazioni: SSO Sestante (quasi sempre), altre piattaforme (§ 14), sistemi esterni.

@@ -19,6 +19,7 @@ Contratti vincolanti, che prevalgono sulle linee guida:
 - Deploy, reverse proxy, script: <https://raw.githubusercontent.com/AGESCI-Campania/agesci-campania-web-frontend/main/docs/INTEGRAZIONE.md>
 - SSO Sestante: <https://raw.githubusercontent.com/AGESCI-Campania/sestante/main/docs/INTEGRAZIONE-SSO.md>
 - Interfaccia Django: <https://django-agesci-campania-theme.readthedocs.io/it/latest/llms.txt>
+- Ruoli locali comunicati a Timone (facoltativo): <https://raw.githubusercontent.com/AGESCI-Campania/agesci-campania-linee-guida/main/docs/INTEGRAZIONE-RUOLI.md>
 
 ## Procedura
 

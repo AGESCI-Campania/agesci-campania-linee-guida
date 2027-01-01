@@ -5,6 +5,24 @@ cambiato e quali **azioni** devono fare i maintainer dei progetti per restare co
 
 ## Non rilasciato
 
+## v1.3 — 2027-01-01
+
+### Aggiunto
+
+- Contratto facoltativo `docs/INTEGRAZIONE-RUOLI.md`: le piattaforme comunicano i ruoli locali a
+  Timone, in sola lettura (§ 0.2, § 9). Variabile `TIMONE_RUOLI_TOKEN` in `modelli/env.template`.
+- § 14: se un servizio lo offrono più piattaforme, il contratto è unico e sta nelle linee guida.
+
+### Corretto
+
+- § 14: il `sub` di Sestante è uguale su tutte le piattaforme (`sub_mode: hashed_user_id`), non
+  diverso per ognuna; l'email verificata resta per chi non è mai entrato con Sestante.
+
+### Azioni per i progetti
+
+1. Plancia e Tana: aderire al contratto `INTEGRAZIONE-RUOLI.md` seguendo la checklist del § 8.
+2. Altri progetti: nessuna.
+
 ## v1.2 — 2026-12-31
 
 Dall'esperienza di Plancia 3.1.0.
