@@ -126,7 +126,7 @@ campo o cambiarne il significato richiede la v2, con un indirizzo nuovo.
 - [ ] test: uid, email, ambigua, non trovata, disattivato, revocato, scaduto, minorenni (anche
       revocati), account di cui non si sa se sia di un adulto, account escluso con un altro `uid`,
       superutente, `uid` di un altro provider, token assente ed errato, oltre 100, numero di query
-- [ ] riga nel registro (§ 9), consegnata all'utente
+- [ ] riga nel registro (§ 9), chiesta con una issue nel repo delle linee guida (§ 16)
 
 ## 9. Registro
 

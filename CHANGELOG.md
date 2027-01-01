@@ -5,6 +5,25 @@ cambiato e quali **azioni** devono fare i maintainer dei progetti per restare co
 
 ## Non rilasciato
 
+## v2.1 — 2027-01-01
+
+### Aggiunto
+
+- § 16, punti 8-10: su richiesta gli agenti leggono le issue del proprio repo; una modifica a un altro
+  progetto si chiede con una issue nel suo repo; le issue di chi non è dell'organizzazione aspettano la
+  conferma dell'utente. Valgono anche per i progetti non ancora in produzione.
+
+### Cambiato
+
+- § 10 e § 13, `NUOVO-PROGETTO.md`, `INTEGRAZIONE-RUOLI.md` § 8: i contenuti per altri repo si chiedono
+  con una issue, non si consegnano più all'utente.
+
+### Azioni per i progetti
+
+1. Tutti: ricopiare nel `CLAUDE.md` la sezione «Issue» di `modelli/CLAUDE.md` e correggere la riga «Non
+   modificare altri repo dell'organizzazione» come nel modello.
+2. Chi ha richieste in sospeso verso altri progetti: aprire le issue nei rispettivi repo.
+
 ## v2.0 — 2027-01-01
 
 ### Aggiunto

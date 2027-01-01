@@ -34,10 +34,12 @@ dall'URL raw di `main`: **ciò che si pubblica su `main` vale subito per tutti**
 ## Convenzioni
 
 - Licenza MIT, copyright Andrea Bruno. Testi in italiano. Commit `docs:`/`feat:`/`fix:` in italiano.
-- Non modificare altri repo dell'organizzazione da qui: preparare il testo e consegnarlo all'utente.
+- Non modificare altri repo dell'organizzazione da qui: preparare il testo e chiedere la modifica con
+  una issue nel repo interessato (§ 16 delle linee guida).
 - Una regola nuova si scrive solo se approvata dall'utente: proporla, non introdurla.
 - Issue come nel § 16 di `docs/LINEE-GUIDA.md`, ma solo per le modifiche alle regole, ai modelli e
-  alla skill: gli aggiornamenti di `docs/REGISTRO.md` e del registro dei ruoli non ne hanno bisogno.
+  alla skill: gli aggiornamenti di `docs/REGISTRO.md` e del registro dei ruoli non ne hanno bisogno
+  (se li chiede un altro progetto con una issue, si usa quella).
 
 ## Rilascio
 

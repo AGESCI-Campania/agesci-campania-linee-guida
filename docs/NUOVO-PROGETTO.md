@@ -48,8 +48,9 @@ Sequenza operativa. Le regole sono in [`LINEE-GUIDA.md`](LINEE-GUIDA.md); qui c'
 
 - [ ] Prova completa su una macchina di prova: installazione, aggiornamento, backup e ripristino.
 - [ ] Release `v1.0.0` (§ 12).
-- [ ] Consegnare all'utente: blocco `caddy/sites/<progetto>.caddy` + riga del registro per il
-      frontend; blueprint + riga del registro per Sestante.
+- [ ] Chiedere con una issue nei rispettivi repo (§ 16): blocco
+      `caddy/sites/<progetto>.caddy` + riga del registro per il frontend; blueprint + riga del
+      registro per Sestante.
 - [ ] DNS, `installa.sh` sul server, blocco Caddy, blueprint, client id/secret nel `.env`.
 - [ ] Verifica end-to-end (contratto SSO § 7 punto 4).
 - [ ] Riga in [`REGISTRO.md`](REGISTRO.md) di queste linee guida.
