@@ -45,3 +45,8 @@ dall'URL raw di `main`: **ciò che si pubblica su `main` vale subito per tutti**
 
 Tag `vX.Y` e GitHub Release con la sezione del `CHANGELOG.md`, così i progetti possono citare
 una versione precisa (`.../agesci-campania-linee-guida/vX.Y/docs/LINEE-GUIDA.md`).
+
+Dopo ogni release aprire una issue in ogni repo di `docs/REGISTRO.md` (etichetta `richiesta`, § 16
+punto 9): versione uscita, cosa cambia, le «Azioni per i progetti» che lo riguardano e il link alla
+release. Se per quel progetto non c'è nessuna azione, la issue chiede solo di aggiornare la versione
+dichiarata. Si chiude quando il progetto dichiara la versione nuova e la riga del registro è aggiornata.
