@@ -262,7 +262,7 @@ in CI `makemigrations --check --dry-run`. Le migrazioni le applica solo il conta
   rosso Pantone 032C = `#EF3340`. Colore primario per **branca** (`generico, capi, lc, eg, rs, …`).
 - Loghi: AGESCI nazionale, Regione Campania, Zone, Gruppi — dai materiali ufficiali, non ridisegnati.
 - Icone PWA e favicon servite tramite `{% static %}` con nomi con hash (cache di iOS); l'icona per
-  il dashboard di Sestante invece **senza hash** (contratto SSO § 4).
+  l'elenco delle piattaforme di Sestante invece **senza hash** (contratto SSO § 4).
 - Browser minimi: quelli del tema; ai browser più vecchi si mostra l'avviso del tema.
 
 ## 8. Dati personali e sicurezza
