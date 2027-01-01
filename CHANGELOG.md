@@ -5,6 +5,25 @@ cambiato e quali **azioni** devono fare i maintainer dei progetti per restare co
 
 ## Non rilasciato
 
+## v2.0 — 2027-01-01
+
+### Aggiunto
+
+- § 16: le piattaforme in produzione e le librerie pubblicate tracciano gli sviluppi con una issue per
+  ogni richiesta, raccolte nella board «Segnalazioni AGESCI Campania». Rimandi nei § 2, 12 e 13.
+- `NUOVO-PROGETTO.md`: il repo si aggiunge alla board in fase F0.
+- `modelli/CLAUDE.md`: sezione «Issue».
+
+### Azioni per i progetti
+
+1. Piattaforme in produzione e librerie pubblicate (oggi Plancia, Tana, Sestante, frontend, tema
+   Django): da subito una issue per ogni nuova richiesta di modifica o correzione. Il lavoro già
+   concluso non si registra a posteriori.
+2. Gli stessi progetti: mettere nel `CLAUDE.md` la sezione «Issue» di `modelli/CLAUDE.md`, al posto
+   dell'eventuale regola sulle issue già presente.
+3. Progetti non ancora in produzione (oggi Timone): come al punto 2; l'obbligo scatta con la messa in
+   produzione.
+
 ## v1.4 — 2027-01-01
 
 ### Cambiato

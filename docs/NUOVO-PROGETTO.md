@@ -25,6 +25,8 @@ Sequenza operativa. Le regole sono in [`LINEE-GUIDA.md`](LINEE-GUIDA.md); qui c'
       `gitignore` → `.gitignore`, `CHANGELOG.md`, `env.template` → `.env.template`,
       `mise.toml`, `ci.yml` → `.github/workflows/ci.yml`, `pre-commit-config.yaml` →
       `.pre-commit-config.yaml`; compilare i segnaposto `<…>`.
+- [ ] Repo aggiunto alla board delle segnalazioni: riga in `REPO_BOARD` e script consegnati all'utente
+      (§ 16).
 - [ ] `README.md` con i badge ([`modelli/README.md`](../modelli/README.md)).
 - [ ] Stack con versioni verificate al momento (uv, registry, release ufficiali), `uv.lock` committato.
 - [ ] Impianto Django (§ 6.1): settings, `accounts.User`, `/healthz/`, manutenzione, pagine d'errore, CSP.
@@ -51,3 +53,4 @@ Sequenza operativa. Le regole sono in [`LINEE-GUIDA.md`](LINEE-GUIDA.md); qui c'
 - [ ] DNS, `installa.sh` sul server, blocco Caddy, blueprint, client id/secret nel `.env`.
 - [ ] Verifica end-to-end (contratto SSO § 7 punto 4).
 - [ ] Riga in [`REGISTRO.md`](REGISTRO.md) di queste linee guida.
+- [ ] Da qui in poi una issue per ogni richiesta di modifica o correzione (§ 16).

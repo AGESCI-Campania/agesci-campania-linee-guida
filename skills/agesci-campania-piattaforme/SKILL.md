@@ -1,6 +1,6 @@
 ---
 name: agesci-campania-piattaforme
-description: Linee guida comuni dei progetti AGESCI Campania (organizzazione GitHub AGESCI-Campania). Usare quando si avvia un nuovo progetto o piattaforma scout, o quando in un progetto esistente si toccano struttura del repo, stack, Django, autenticazione SSO Sestante, ruoli, dati personali, Docker Compose, nginx, script di installazione, CI o release.
+description: Linee guida comuni dei progetti AGESCI Campania (organizzazione GitHub AGESCI-Campania). Usare quando si avvia un nuovo progetto o piattaforma scout, o quando in un progetto esistente si toccano struttura del repo, stack, Django, autenticazione SSO Sestante, ruoli, dati personali, Docker Compose, nginx, script di installazione, CI o release, o quando si riceve una richiesta di modifica o correzione (issue).
 ---
 
 # Linee guida delle piattaforme AGESCI Campania
@@ -40,4 +40,6 @@ Contratti vincolanti, che prevalgono sulle linee guida:
   preparare il contenuto e consegnarlo all'utente.
 - Logica di dominio, permessi, visibilità e stati in un solo modulo di servizio.
 - Interfaccia e testi in italiano, senza sigle interne né codici di decisione.
+- Progetti in produzione: una issue per ogni richiesta di modifica o correzione, aperta prima di
+  scrivere codice; nei commit `Refs #n`; si chiude dopo rilascio e verifica (§ 16).
 - Dominio `*.agescicampania.net`, mai `.org`.

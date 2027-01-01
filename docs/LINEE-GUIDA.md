@@ -1,6 +1,6 @@
 # Linee guida comuni delle piattaforme AGESCI Campania
 
-**Versione 1.4** — vedi [`CHANGELOG.md`](../CHANGELOG.md) per la storia e le azioni richieste ai progetti.
+**Versione 2.0** — vedi [`CHANGELOG.md`](../CHANGELOG.md) per la storia e le azioni richieste ai progetti.
 
 Regole comuni a tutti i progetti software dell'organizzazione
 [`AGESCI-Campania`](https://github.com/AGESCI-Campania): piattaforme web, servizi, app, librerie.
@@ -91,6 +91,7 @@ la propone e chiede.
    l'ultima = prova completa di installazione, aggiornamento e backup, poi produzione.
 5. Se la specifica risulta incompleta o contraddittoria, l'agente **si ferma e chiede**; le
    modifiche alla specifica le approva chi ha in carico il progetto.
+6. Dalla messa in produzione ogni richiesta di modifica o correzione passa da una issue (§ 16).
 
 Procedura passo passo: [`NUOVO-PROGETTO.md`](NUOVO-PROGETTO.md).
 
@@ -359,6 +360,7 @@ I test **DEVONO** coprire permessi, visibilità, transizioni di stato e calcoli 
    va in produzione (la pagina Aggiornamenti legge `releases/latest`). Le librerie in pre-release
    (tema 3.x) sono l'eccezione.
 4. Sul server solo `scripts/aggiorna.sh`.
+5. Chiudere le issue risolte, dopo la verifica di chi le ha chieste (§ 16).
 
 Vale per gli archetipi A, B, D, E. Un servizio configurato (C) **PUÒ** non usare release e
 aggiornarsi con `git pull` dal proprio `aggiorna.sh` (com'è Sestante); in quel caso ogni commit su
@@ -377,6 +379,8 @@ Regole che ogni `CLAUDE.md` riprende (il modello le contiene già):
 - Una modifica visibile agli utenti aggiorna nello stesso commit manuale e `CHANGELOG.md`;
   una modifica a script/variabili/servizi aggiorna `docs/installazione.md` e `.env.template`.
 - Fine di ogni fase: aggiornare la tabella delle fasi nel `CLAUDE.md`.
+- Progetto in produzione: aprire la issue prima di scrivere codice, anche per le richieste fatte in
+  chat (§ 16).
 
 Per gli agenti c'è anche la skill [`skills/agesci-campania-piattaforme`](../skills/agesci-campania-piattaforme/SKILL.md).
 
@@ -409,3 +413,32 @@ integrazioni nuove tra piattaforme:
 | `docs/api/` | API (se ce ne sono), oltre all'OpenAPI generato | repo |
 | `manuale/` | manuale d'uso **per ruolo**, Read the Docs, schermate da dati inventati | sì |
 | `note/` | appunti privati | **no** (escluso da git) |
+
+## 16. Tracciamento degli sviluppi
+
+Ogni piattaforma in produzione e ogni libreria pubblicata **DEVE** tracciare gli sviluppi con le
+issue del proprio repo, raccolte nella board [«Segnalazioni AGESCI Campania»](https://github.com/orgs/AGESCI-Campania/projects/1)
+(privata). Prima della produzione un progetto **PUÒ** farlo.
+
+1. **Una issue per ogni richiesta** di modifica o correzione, anche se fatta in chat a un agente,
+   aperta prima di scrivere codice. Se esiste già si usa quella. Niente issue per domande, analisi e
+   ritocchi a un lavoro con la issue ancora aperta.
+2. Si apre con `gh issue create --project "Segnalazioni AGESCI Campania"` e l'etichetta `bug` o
+   `richiesta`, più `sicurezza` se serve. L'agente la apre senza chiedere conferma. Il token di `gh`
+   deve avere lo scope `project` (`gh auth refresh -s project`).
+3. Le issue sono pubbliche: **mai** dati personali, nemmeno negli screenshot. Le vulnerabilità si
+   segnalano solo in privato, dalla scheda Security del repo.
+4. I commit e le pull request citano la issue con `Refs #n`, **non** con `Fixes #n` o `Closes #n`, che
+   la chiuderebbero prima del rilascio.
+5. La issue si chiude quando la modifica è in produzione (o pubblicata, per una libreria) e chi l'ha
+   chiesta l'ha verificata, con un commento: cosa è cambiato e in quale versione o commit. Se la
+   richiesta si scarta, il commento dice il motivo.
+6. Le issue aperte da altri possono non arrivare alla board: le aggiunge chi le prende in carico, con
+   `gh project item-add 1 --owner AGESCI-Campania --url <indirizzo della issue>`.
+7. Un progetto nuovo si aggiunge alla board in fase F0: il suo repo va nell'elenco `REPO_BOARD` di
+   [`configura-repo.sh`](https://github.com/AGESCI-Campania/.github/blob/main/scripts/configura-repo.sh)
+   (repo `.github`), poi si lancia lo script, che crea anche le etichette e attiva le segnalazioni
+   private. L'agente prepara la riga e la consegna all'utente (§ 13).
+
+I moduli per le issue, `CONTRIBUTING.md` e `SECURITY.md` comuni stanno nel repo
+[`.github`](https://github.com/AGESCI-Campania/.github) e valgono per i repo che non ne hanno di propri.

@@ -1,6 +1,6 @@
 # Linee guida delle piattaforme AGESCI Campania
 
-[![Linee guida](https://img.shields.io/badge/linee%20guida-v1.4-6F2C91.svg)](CHANGELOG.md)
+[![Linee guida](https://img.shields.io/badge/linee%20guida-v2.0-6F2C91.svg)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Lingua](https://img.shields.io/badge/lingua-italiano-009246.svg)](docs/LINEE-GUIDA.md)
 [![Per agenti](https://img.shields.io/badge/Claude%20Code-ready-D97757.svg)](skills/agesci-campania-piattaforme/SKILL.md)
@@ -14,7 +14,7 @@ la versione cambia.
 
 | Documento | Per cosa |
 |---|---|
-| [`docs/LINEE-GUIDA.md`](docs/LINEE-GUIDA.md) | **le regole**: processo, repo, lingua, stack, Django, interfaccia, dati, SSO, deploy, CI, release, agenti, integrazioni |
+| [`docs/LINEE-GUIDA.md`](docs/LINEE-GUIDA.md) | **le regole**: processo, repo, lingua, stack, Django, interfaccia, dati, SSO, deploy, CI, release, agenti, integrazioni, issue |
 | [`docs/DOMINIO.md`](docs/DOMINIO.md) | struttura dell'associazione, diarchia, ruoli, censimento, trappole degli export |
 | [`docs/NUOVO-PROGETTO.md`](docs/NUOVO-PROGETTO.md) | checklist per avviare un progetto, dall'analisi alla produzione |
 | [`docs/INTEGRAZIONE-RUOLI.md`](docs/INTEGRAZIONE-RUOLI.md) | contratto facoltativo: ruoli locali comunicati a Timone |
