@@ -27,6 +27,6 @@ Ordine: CI, licenza, Python, framework con versione, PostgreSQL, uv, Ruff, stato
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-18-4169E1.svg?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
 [![uv](https://img.shields.io/badge/packaged%20with-uv-DE5FE9.svg?logo=uv&logoColor=white)](https://github.com/astral-sh/uv)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
-[![Linee guida](https://img.shields.io/badge/linee%20guida-v2.2-6F2C91.svg)](https://github.com/AGESCI-Campania/agesci-campania-linee-guida)
+[![Linee guida](https://img.shields.io/badge/linee%20guida-v2.3-6F2C91.svg)](https://github.com/AGESCI-Campania/agesci-campania-linee-guida)
 [![Stato](https://img.shields.io/badge/stato-F0%20impianto-orange.svg)](docs/<Nome>_Progettazione.md)
 ```

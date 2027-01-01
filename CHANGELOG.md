@@ -5,6 +5,18 @@ cambiato e quali **azioni** devono fare i maintainer dei progetti per restare co
 
 ## Non rilasciato
 
+## v2.3 — 2027-01-01
+
+### Aggiunto
+
+- § 16, punto 11: la colonna della board dice a che punto è ogni issue («Backlog», «Ready»,
+  «In progress», «In review»); la sposta l'agente che la sviluppa.
+
+### Azioni per i progetti
+
+1. Tutti: ricopiare nel `CLAUDE.md` la sezione «Issue» di `modelli/CLAUDE.md`.
+2. Tutti: spostare nella colonna giusta le issue già aperte del proprio repo.
+
 ## v2.2 — 2027-01-01
 
 ### Cambiato

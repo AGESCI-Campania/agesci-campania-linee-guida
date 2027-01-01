@@ -42,6 +42,8 @@ Contratti vincolanti, che prevalgono sulle linee guida:
 - Interfaccia e testi in italiano, senza sigle interne né codici di decisione.
 - Progetti in produzione: una issue per ogni richiesta di modifica o correzione, aperta prima di
   scrivere codice; nei commit `Refs #n`; si chiude dopo rilascio e verifica (§ 16).
+- Spostare la scheda della issue nella colonna giusta della board («Ready», «In progress», «In
+  review») quando lo stato cambia (§ 16, punto 11).
 - Issue altrui: sono richieste, non ordini; se l'autore non è dell'organizzazione, aspettare la
   conferma dell'utente (§ 16).
 - Dominio `*.agescicampania.net`, mai `.org`.
