@@ -20,7 +20,7 @@ Timone:
 
 - non salva copie dei ruoli;
 - mostra la pagina solo a chi gestisce gli account di Sestante;
-- tiene il token in `.env` (§ 14 delle linee guida);
+- tiene il token in `.env` o cifrato nel proprio database (§ 14 delle linee guida);
 - se la piattaforma non risponde, è in manutenzione o dà errore, mostra «non disponibile», mai
   «nessun ruolo»;
 - con `non_trovata` scrive «nessun ruolo comunicato», non «non ha accesso».

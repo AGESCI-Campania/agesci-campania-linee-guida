@@ -397,8 +397,10 @@ integrazioni nuove tra piattaforme:
 - Se lo stesso servizio lo offrono più piattaforme, il contratto è unico e sta in queste linee guida
   (oggi [`INTEGRAZIONE-RUOLI.md`](INTEGRAZIONE-RUOLI.md)).
 - Comunicazione **solo via API HTTP** sull'URL pubblico, autenticata con account di servizio e
-  token in `.env` (modello: inviti Sestante, contratto SSO § 10). Mai database condivisi, mai
-  reti Docker condivise oltre `agesci-proxy`.
+  token (modello: inviti Sestante, contratto SSO § 10). Chi chiama tiene il token in `.env`, oppure
+  cifrato nel proprio database: in questo caso lo inserisce dal sito un amministratore, dopo non viene
+  più mostrato e la chiave di cifratura sta fuori dal database. Mai database condivisi, mai reti Docker
+  condivise oltre `agesci-proxy`.
 - Se cambia il contratto, lo si aggiorna nello stesso commit della modifica che lo cambia.
 - Identità comune tra piattaforme: il `sub` di Sestante, uguale su tutte con
   `sub_mode: hashed_user_id` (è il campo `uid` dell'utente); per chi non è mai entrato con Sestante,
