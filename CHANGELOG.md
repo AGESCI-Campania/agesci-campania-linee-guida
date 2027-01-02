@@ -5,6 +5,31 @@ cambiato e quali **azioni** devono fare i maintainer dei progetti per restare co
 
 ## Non rilasciato
 
+## v2.6 — 2027-01-02
+
+### Cambiato
+
+- § 9: durata dei ruoli globali Amministratore, Segreteria e Tecnico. Valgono solo in una sessione aperta
+  con Sestante, per al massimo 4 ore dall'ultima lettura dei gruppi; dopo 30 giorni senza una nuova
+  lettura sono sospesi anche per le email di gestione e per i ruoli comunicati a Timone. I controlli che
+  proteggono l'account contano anche i ruoli sospesi o scaduti. Chi ha un ruolo solo da Sestante non si
+  assegna da solo un ruolo locale; con l'impersonificazione conta la sessione di chi agisce davvero.
+  Ruoli locali e superutenti di emergenza non cambiano.
+- § 10: con un ruolo globale la conferma dell'identità, valida 5 minuti, serve sia per avviare sia per
+  annullare un aggiornamento.
+- `INTEGRAZIONE-RUOLI.md` § 5 e § 8: un ruolo globale si comunica solo se i gruppi sono stati letti negli
+  ultimi 30 giorni. Il contratto non cambia versione.
+
+### Azioni per i progetti
+
+1. Sestante: aggiornare il contratto SSO (§ 1, § 6 e § 8) con la stessa durata.
+2. Plancia, Tana e Timone: applicare la durata ai permessi, alle email di gestione e alla pagina
+   Aggiornamenti, con i test di ogni limite (4 ore, 5 minuti, 30 giorni, accesso con altri metodi)
+   e delle protezioni dell'account con un ruolo sospeso. Vietare a chi ha un ruolo solo da Sestante di
+   assegnarsi un ruolo locale; dove c'è l'impersonificazione, contare la sessione di chi agisce davvero.
+3. Plancia e Tana: applicare i 30 giorni anche ai ruoli comunicati a Timone.
+4. Frontend e tema Django: nessuna, basta aggiornare la versione dichiarata.
+
 ## v2.5 — 2027-01-02
 
 ### Aggiunto

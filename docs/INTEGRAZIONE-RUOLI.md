@@ -85,6 +85,8 @@ email, è escluso, l'esito è `non_trovata` e la ricerca si ferma.
 
 - Solo ruoli validi in quel momento: niente revocati o scaduti. Si usa la stessa funzione con cui la
   piattaforma decide i permessi.
+- Un ruolo globale (`origine: sestante`) si comunica solo se i gruppi sono stati letti da Sestante negli
+  ultimi 30 giorni (§ 9 delle linee guida). Il limite di 4 ore riguarda le sessioni e qui non conta.
 - Mai ruoli o dati di minorenni: è `non_trovata` chi ha solo ruoli da ragazzo, anche revocati, scaduti
   o con l'account disattivato, e chi è registrato come ragazzo.
 - Nel dubbio si esclude: è `non_trovata` anche chi la piattaforma non può riconoscere come adulto
@@ -123,7 +125,8 @@ campo o cambiarne il significato richiede la v2, con un indirizzo nuovo.
 - [ ] decisione nella specifica
 - [ ] endpoint, `TIMONE_RUOLI_TOKEN` in `.env.template`, `docs/installazione.md`
 - [ ] informativa aggiornata
-- [ ] test: uid, email, ambigua, non trovata, disattivato, revocato, scaduto, minorenni (anche
+- [ ] test: uid, email, ambigua, non trovata, disattivato, revocato, scaduto, ruolo globale
+      non riletto da oltre 30 giorni, minorenni (anche
       revocati), account di cui non si sa se sia di un adulto, account escluso con un altro `uid`,
       superutente, `uid` di un altro provider, token assente ed errato, oltre 100, numero di query
 - [ ] riga nel registro (§ 9), chiesta con una issue nel repo delle linee guida (§ 16)

@@ -1,6 +1,6 @@
 # Linee guida comuni delle piattaforme AGESCI Campania
 
-**Versione 2.5** — vedi [`CHANGELOG.md`](../CHANGELOG.md) per la storia e le azioni richieste ai progetti.
+**Versione 2.6** — vedi [`CHANGELOG.md`](../CHANGELOG.md) per la storia e le azioni richieste ai progetti.
 
 Regole comuni a tutti i progetti software dell'organizzazione
 [`AGESCI-Campania`](https://github.com/AGESCI-Campania): piattaforme web, servizi, app, librerie.
@@ -297,9 +297,24 @@ in CI `makemigrations --check --dry-run`. Le migrazioni le applica solo il conta
   piattaforma, MFA saltata solo se la *sessione* viene da Sestante, app avviabile anche senza
   client id.
 - Il ruolo globale **tecnico** arriva solo dal gruppo `tecnici` di Sestante: nessuna piattaforma lo
-  assegna, e si revoca al login se il gruppo non c'è più. Apre solo la pagina Aggiornamenti (§ 10) e, in
+  assegna. Apre solo la pagina Aggiornamenti (§ 10) e, in
   Timone, lo stato delle piattaforme: nessun dato di persone, nessuna impostazione, nessuna
   impersonificazione. Si somma agli altri ruoli della persona.
+- **Durata dei ruoli globali** (tutti e tre). A ogni accesso con Sestante si ricalcolano dai gruppi, e
+  chi non è più nel gruppo perde il ruolo. Inoltre:
+  - **DEVONO** valere solo in una sessione aperta con Sestante e per al massimo **4 ore** dall'ultima
+    lettura dei gruppi; poi serve un nuovo passaggio da Sestante. Chi entra con un altro metodo non li
+    ha. Per avviare o annullare un aggiornamento la lettura **DEVE** avere meno di **5 minuti** (§ 10);
+  - dopo **30 giorni** senza una nuova lettura il ruolo **DEVE** essere sospeso anche fuori dalla
+    sessione: niente email di gestione e niente ruolo comunicato a Timone. Torna al primo accesso con
+    Sestante;
+  - la sospensione toglie permessi, mai protezioni: i controlli che proteggono l'account (chi può
+    impersonarlo o modificarlo, come può entrare) contano anche i ruoli globali sospesi o scaduti nella
+    sessione;
+  - chi ha un ruolo solo da Sestante non può assegnarsi da solo un ruolo locale: lo fa un'altra persona.
+    Fa eccezione il superutente di emergenza;
+  - con l'impersonificazione conta la sessione di chi agisce davvero;
+  - i ruoli locali e i superutenti di emergenza non cambiano.
 - Login locale (email + MFA) **PUÒ** restare per utenti esterni all'associazione (es. enti che
   prenotano). Il login locale di utenti che hanno l'SSO si disattiva solo su decisione esplicita.
 - Ruoli locali come **nomine** con validità (attiva, scadenza), più ruoli per utente; tabella dei
@@ -340,7 +355,7 @@ Inoltre, per uniformità tra i progetti:
   sull'host esegue `aggiorna.sh`), sul modello di Plancia e Tana. Chi ha questa pagina Aggiornamenti **DEVE**
   aprirla anche al ruolo tecnico (§ 9), con un permesso dedicato e la stessa conferma dell'identità
   chiesta agli amministratori. Alla conferma si rileggono i gruppi: chi ha perso il ruolo non avvia
-  niente.
+  niente. Con un ruolo globale la conferma serve sia per avviare sia per annullare, e vale 5 minuti.
 - Guida di installazione in `docs/installazione.md`, aggiornata nello stesso commit di ogni
   modifica a script, variabili, servizi o passi manuali.
 
