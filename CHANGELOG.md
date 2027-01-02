@@ -5,6 +5,28 @@ cambiato e quali **azioni** devono fare i maintainer dei progetti per restare co
 
 ## Non rilasciato
 
+## v2.5 — 2027-01-02
+
+### Aggiunto
+
+- § 9: ruolo globale tecnico, dal gruppo `tecnici` di Sestante. Apre solo la pagina Aggiornamenti e, in
+  Timone, lo stato delle piattaforme.
+- § 10: la pagina Aggiornamenti si apre anche al ruolo tecnico; alla conferma dell'identità si rileggono
+  i gruppi.
+
+### Cambiato
+
+- `INTEGRAZIONE-RUOLI.md` § 5: «account di servizio» al posto di «account tecnici», per non confonderli
+  con chi ha il ruolo tecnico. Il contratto non cambia versione.
+
+### Azioni per i progetti
+
+1. Sestante: creare il gruppo `tecnici` e aggiungerlo al contratto SSO. Viene prima dei punti 2 e 3.
+2. Plancia e Tana: aprire la pagina Aggiornamenti al ruolo tecnico.
+3. Timone: riconoscere il ruolo e aprirgli lo stato delle piattaforme e, quando c'è, la pagina
+   Aggiornamenti.
+4. Frontend e tema Django: nessuna, basta aggiornare la versione dichiarata.
+
 ## v2.4 — 2027-01-01
 
 ### Cambiato

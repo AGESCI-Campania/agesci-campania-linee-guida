@@ -90,7 +90,7 @@ email, è escluso, l'esito è `non_trovata` e la ricerca si ferma.
 - Nel dubbio si esclude: è `non_trovata` anche chi la piattaforma non può riconoscere come adulto
   dai propri dati (per esempio un account senza anagrafica e senza ruoli da adulto, neanche
   passati). Ogni piattaforma scrive nella propria specifica da che cosa riconosce un adulto.
-- Mai superutenti e account tecnici: `non_trovata`.
+- Mai superutenti e account di servizio: `non_trovata`.
 - Niente codice socio, telefono, data di nascita né elenco completo delle persone.
 
 ## 6. Sicurezza

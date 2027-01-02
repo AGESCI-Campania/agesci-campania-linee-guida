@@ -1,6 +1,6 @@
 # Linee guida comuni delle piattaforme AGESCI Campania
 
-**Versione 2.4** — vedi [`CHANGELOG.md`](../CHANGELOG.md) per la storia e le azioni richieste ai progetti.
+**Versione 2.5** — vedi [`CHANGELOG.md`](../CHANGELOG.md) per la storia e le azioni richieste ai progetti.
 
 Regole comuni a tutti i progetti software dell'organizzazione
 [`AGESCI-Campania`](https://github.com/AGESCI-Campania): piattaforme web, servizi, app, librerie.
@@ -293,9 +293,13 @@ in CI `makemigrations --check --dry-run`. Le migrazioni le applica solo il conta
 - Il login delle piattaforme è **SSO con Sestante**: contratto
   [`INTEGRAZIONE-SSO.md`](https://raw.githubusercontent.com/AGESCI-Campania/sestante/main/docs/INTEGRAZIONE-SSO.md).
   In breve: provider id `sestante`, issuer sempre l'URL pubblico, ruoli **globali**
-  (`admin-multipiattaforma`, `segreteria`) dal claim `groups`, ruoli **locali** solo nella
+  (`admin-multipiattaforma`, `segreteria`, `tecnici`) dal claim `groups`, ruoli **locali** solo nella
   piattaforma, MFA saltata solo se la *sessione* viene da Sestante, app avviabile anche senza
   client id.
+- Il ruolo globale **tecnico** arriva solo dal gruppo `tecnici` di Sestante: nessuna piattaforma lo
+  assegna, e si revoca al login se il gruppo non c'è più. Apre solo la pagina Aggiornamenti (§ 10) e, in
+  Timone, lo stato delle piattaforme: nessun dato di persone, nessuna impostazione, nessuna
+  impersonificazione. Si somma agli altri ruoli della persona.
 - Login locale (email + MFA) **PUÒ** restare per utenti esterni all'associazione (es. enti che
   prenotano). Il login locale di utenti che hanno l'SSO si disattiva solo su decisione esplicita.
 - Ruoli locali come **nomine** con validità (attiva, scadenza), più ruoli per utente; tabella dei
@@ -333,7 +337,10 @@ Inoltre, per uniformità tra i progetti:
 - **DOVREBBE**: un'unica immagine dell'app costruita localmente (`pull_policy: never`) e riusata
   da web, worker e scheduler; utente non root nel container con uid/gid dell'utente `agesci`.
 - **PUÒ**: aggiornamento avviato dal web (Django scrive una richiesta, una unit `.path`
-  sull'host esegue `aggiorna.sh`), sul modello di Plancia e Tana.
+  sull'host esegue `aggiorna.sh`), sul modello di Plancia e Tana. Chi ha questa pagina Aggiornamenti **DEVE**
+  aprirla anche al ruolo tecnico (§ 9), con un permesso dedicato e la stessa conferma dell'identità
+  chiesta agli amministratori. Alla conferma si rileggono i gruppi: chi ha perso il ruolo non avvia
+  niente.
 - Guida di installazione in `docs/installazione.md`, aggiornata nello stesso commit di ogni
   modifica a script, variabili, servizi o passi manuali.
 
